@@ -152,8 +152,16 @@ export class SheetDragDirective implements AfterViewInit, OnDestroy {
 
     /**
      * Снимает слушатели и незавершённые кадры.
+     *
+     * На сервере снимать нечего: `ngAfterViewInit` там выходит сразу и ни один
+     * слушатель не зарегистрирован. Без этой проверки пререндер падает —
+     * `stopTracking()` идёт в `window`, которого в Node нет.
      */
     public ngOnDestroy(): void {
+        if (!this.isBrowser) {
+            return;
+        }
+
         this.handle?.removeEventListener('pointerdown', this.onPointerDown);
         this.stopTracking();
 
