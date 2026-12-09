@@ -204,12 +204,13 @@ export class MarketComponent {
     /**
      * Текущий баланс осколков авторизованного игрока.
      *
-     * Запрашивается только после авторизации, при ошибке поток молчит.
+     * Запрашивается только после авторизации и перечитывается после покупки;
+     * при ошибке поток молчит.
      */
     protected readonly balance$: Observable<string> = this.userService.authState$.pipe(
         filter((isAuth): isAuth is true => isAuth),
         switchMap(() =>
-            this.donateService.getMyBalance$().pipe(
+            this.donateService.watchMyBalance$().pipe(
                 map((response) => response.coins),
                 catchError(() => of(''))
             )

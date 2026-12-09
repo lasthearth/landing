@@ -13,6 +13,7 @@ import {
     startWith,
     switchMap,
     take,
+    tap,
 } from 'rxjs';
 import { environment } from '@core/config/environments/environment';
 import { SKIP_ERROR_ALERT } from '@core/interceptors/error.interceptor';
@@ -109,7 +110,7 @@ export class DonateService {
     );
 
     /**
-     * Сигнал «баланс изменился» (покупка за осколки вне магазина).
+     * Сигнал «баланс изменился» (любая покупка за осколки).
      */
     private readonly balanceChanged = new Subject<void>();
 
@@ -313,11 +314,16 @@ export class DonateService {
     /**
      * Покупает товар по идентификатору.
      *
+     * После успешной покупки сообщает об изменении баланса,
+     * чтобы шапка, профиль и витрина перечитали осколки без перезагрузки.
+     *
      * @param itemId Идентификатор товара для покупки.
      * @returns Observable с результатом операции.
      */
     public buyItem$(itemId: string): Observable<unknown> {
-        return this.http.post<unknown>(`${this.baseUrl}/donate/shop/items/${itemId}:buy`, {});
+        return this.http
+            .post<unknown>(`${this.baseUrl}/donate/shop/items/${itemId}:buy`, {})
+            .pipe(tap(() => this.notifyBalanceChanged()));
     }
 
     /**
