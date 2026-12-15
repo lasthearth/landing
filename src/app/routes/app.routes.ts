@@ -49,10 +49,7 @@ export const routes: Routes = [
                         [
                             () => import('@core/i18n/translations/features/home.i18n').then((m) => m.HOME_I18N),
                             // Блок реферальной программы на главной читает словарь `referral`.
-                            () =>
-                                import('@core/i18n/translations/features/referral.i18n').then(
-                                    (m) => m.REFERRAL_I18N
-                                ),
+                            () => import('@core/i18n/translations/features/referral.i18n').then((m) => m.REFERRAL_I18N),
                         ]
                     ),
                 data: { route_keys: RouteKeys.home, seo: routeSeoData.home },
@@ -220,10 +217,7 @@ export const routes: Routes = [
                                         import('@core/i18n/translations/features/tickets.i18n').then(
                                             (m) => m.TICKETS_I18N
                                         ),
-                                    () =>
-                                        import('@core/i18n/translations/features/mail.i18n').then(
-                                            (m) => m.MAIL_I18N
-                                        ),
+                                    () => import('@core/i18n/translations/features/mail.i18n').then((m) => m.MAIL_I18N),
                                 ]
                             ),
                         canActivate: [adminGuard],
@@ -435,7 +429,7 @@ export const routes: Routes = [
                 data: { route_keys: RouteKeys.players, seo: routeSeoData.players },
             },
             {
-                path: 'player/:nick',
+                path: 'player/:userId',
                 loadComponent: () =>
                     loadPage(
                         () =>

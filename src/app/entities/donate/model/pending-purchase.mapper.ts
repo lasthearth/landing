@@ -2,6 +2,7 @@ import { IPendingPurchaseDto } from './pending-purchase-dto.interface';
 import { IPendingPurchase } from './pending-purchase.interface';
 import { formatDate, formatDateOrFallback, parseDate } from './donate.mapper';
 import { resolveAvatarUrl } from '@shared/lib/resolve-avatar-url';
+import { displayPlayerName } from '@entities/user';
 
 /**
  * Преобразует DTO ожидающей выдачи покупки в UI-модель.
@@ -15,7 +16,8 @@ export function mapDtoToPendingPurchase(dto: IPendingPurchaseDto): IPendingPurch
     return {
         id: dto.id,
         playerId: dto.player_id,
-        playerName: dto.player_name ?? '—',
+        playerName: displayPlayerName(dto.user_rp_name, dto.player_name) || '—',
+        playerNickname: dto.player_name ?? '',
         playerAvatarUrl: resolveAvatarUrl(dto.player_avatar_url),
         itemId: dto.item_id ?? '',
         itemName: dto.item_name ?? '—',

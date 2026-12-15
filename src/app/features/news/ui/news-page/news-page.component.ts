@@ -5,7 +5,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TuiIcon } from '@taiga-ui/core';
 import { catchError, EMPTY, map, Observable, of, startWith, switchMap, take, tap } from 'rxjs';
 import { mapDtoToNews, News, NewsApiService, NewsDto } from '@entities/news';
-import { UserService } from '@entities/user';
+import { displayPlayerName, UserService } from '@entities/user';
 import { SeoService } from '@core/services/seo.service';
 import { I18nService, TranslatePipe } from '@core/i18n';
 import { ServerResponseService } from '@core/services/server-response.service';
@@ -230,8 +230,10 @@ export class NewsPageComponent {
                 takeUntilDestroyed(this.destroyRef)
             )
             .subscribe((players) => {
-                const name = players.find((player) => player.user_id === news.createdBy)?.user_game_name;
-                this.authorName.set(name ?? '');
+                const player = players.find((item) => item.user_id === news.createdBy);
+                this.authorName.set(
+                    player ? displayPlayerName(player.user_rp_name, player.user_game_name) : ''
+                );
             });
     }
 

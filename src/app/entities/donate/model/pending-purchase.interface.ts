@@ -13,9 +13,14 @@ export interface IPendingPurchase {
     playerId: string;
 
     /**
-     * Игровой ник игрока.
+     * Имя персонажа, без него — игровой ник.
      */
     playerName: string;
+
+    /**
+     * Игровой ник для административных подписей.
+     */
+    playerNickname: string;
 
     /**
      * URL аватара игрока.

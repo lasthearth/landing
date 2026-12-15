@@ -48,6 +48,9 @@
                     <div class="flex flex-col min-w-0">
                         <span class="text-base text-ink-3 leading-5">{{ 'admin.common.player' | translate }}</span>
                         <span class="text-2xl font-bold text-ink truncate">{{ purchase.playerName }}</span>
+                        @if (purchase.playerNickname && purchase.playerNickname !== purchase.playerName) {
+                            <span class="text-base text-ink-3 truncate">{{ purchase.playerNickname }}</span>
+                        }
                     </div>
                 </div>
 

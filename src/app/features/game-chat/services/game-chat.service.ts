@@ -25,6 +25,8 @@ import {
     GameChatMessage,
     GameChatPage,
 } from '@features/game-chat/model/game-chat-message';
+import { ILeaderBoard, UserService } from '@entities/user';
+import { resolveGameChatAuthor } from '../lib/resolve-game-chat-author.function';
 
 /**
  * Период обновления чата в миллисекундах.
@@ -101,6 +103,18 @@ export class GameChatService {
      * Документ — источник события смены видимости вкладки.
      */
     private readonly document = inject(DOCUMENT);
+
+    /**
+     * Сервис пользователей: таблица лидеров с именем персонажа.
+     */
+    private readonly users = inject(UserService);
+
+    /**
+     * Игроки для перевода ников авторов; запрос кэширован на сессию.
+     */
+    private readonly players$ = this.users
+        .getAllPlayersStats$()
+        .pipe(shareReplay({ bufferSize: 1, refCount: false }));
 
     /**
      * Кэш активных polling-потоков по каналам.
@@ -235,9 +249,14 @@ export class GameChatService {
         before: string | undefined,
         accumulated: GameChatMessage[]
     ): Observable<GameChatMessage[]> {
-        return this.discordApi.getMessages$(channelId, limit, before).pipe(
-            switchMap((page: DiscordMessagesPageDto) => {
-                const messages = page.messages.map((message: DiscordMessageDto) => this.mapMessage(message));
+        return combineLatest([
+            this.discordApi.getMessages$(channelId, limit, before),
+            this.players$,
+        ]).pipe(
+            switchMap(([page, players]: [DiscordMessagesPageDto, ILeaderBoard[]]) => {
+                const messages = page.messages.map((message: DiscordMessageDto) =>
+                    this.mapMessage(message, players)
+                );
                 const allMessages = accumulated.concat(messages);
 
                 if (page.is_last_page || messages.length === 0) {
@@ -273,9 +292,14 @@ export class GameChatService {
             return of({ messages: [], isLastPage: true });
         }
 
-        return this.discordApi.getMessages$(channelId, limit, before).pipe(
-            map((page: DiscordMessagesPageDto) => ({
-                messages: page.messages.map((message: DiscordMessageDto) => this.mapMessage(message)),
+        return combineLatest([
+            this.discordApi.getMessages$(channelId, limit, before),
+            this.players$,
+        ]).pipe(
+            map(([page, players]: [DiscordMessagesPageDto, ILeaderBoard[]]) => ({
+                messages: page.messages.map((message: DiscordMessageDto) =>
+                    this.mapMessage(message, players)
+                ),
                 isLastPage: page.is_last_page,
             }))
         );
@@ -314,21 +338,25 @@ export class GameChatService {
      * Преобразует DTO сообщения Discord в сообщение игрового чата.
      *
      * @param message DTO сообщения Discord.
+     * @param players Игроки для перевода ника в имя персонажа.
      * @returns Сообщение игрового чата.
      */
-    private mapMessage(message: {
-        id: string;
-        content: string;
-        author_name: string;
-        timestamp: string;
-        type: string;
-    }): GameChatMessage {
+    private mapMessage(
+        message: {
+            id: string;
+            content: string;
+            author_name: string;
+            timestamp: string;
+            type: string;
+        },
+        players: readonly ILeaderBoard[]
+    ): GameChatMessage {
         const generatedId = message.id || this.generateMessageId(message);
 
         return {
             id: generatedId,
             content: message.content,
-            author: message.author_name,
+            author: resolveGameChatAuthor(message.author_name, players),
             timestamp: message.timestamp,
             type: message.type as GameChatMessage['type'],
         };

@@ -52,17 +52,21 @@ export class PlayerProfileService {
     private season$?: Observable<ISeasonInfo | null>;
 
     /**
-     * Профиль игрока по нику (без учёта регистра).
+     * Профиль игрока по идентификатору пользователя.
      *
-     * @param nickname Игровой ник.
+     * @param userId Идентификатор пользователя.
      * @returns Профиль или `null`, если игрок ещё не появлялся в статистике сервера.
      */
-    public load(nickname: string): Observable<PlayerProfile | null> {
-        const key = nickname.trim().toLowerCase();
+    public load(userId: string): Observable<PlayerProfile | null> {
+        const key = userId.trim();
+
+        if (!key) {
+            return of(null);
+        }
 
         return this.users.getAllPlayersStats$().pipe(
             switchMap((entries) => {
-                const entry = entries.find((item) => item.name?.trim().toLowerCase() === key);
+                const entry = entries.find((item) => item.user_id === key);
 
                 if (!entry) {
                     return of(null);
@@ -97,6 +101,7 @@ export class PlayerProfileService {
 
         return {
             nickname: entry.name,
+            rpName: entry.user_rp_name ?? '',
             userId: entry.user_id,
             avatarUrl: player?.avatarUrl ?? '/default-avatar.webp',
             isOnline: player?.isOnline ?? false,
@@ -161,9 +166,7 @@ export class PlayerProfileService {
             shareReplay({ bufferSize: 1, refCount: false })
         );
 
-        return this.settlements$.pipe(
-            map((list) => buildSettlementMembers(list).get(userId)?.settlement ?? null)
-        );
+        return this.settlements$.pipe(map((list) => buildSettlementMembers(list).get(userId)?.settlement ?? null));
     }
 
     /**

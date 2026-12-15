@@ -18,6 +18,11 @@ export interface IPendingPurchaseDto {
     player_name?: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    user_rp_name?: string | null;
+
+    /**
      * URL аватара игрока.
      */
     player_avatar_url?: string;

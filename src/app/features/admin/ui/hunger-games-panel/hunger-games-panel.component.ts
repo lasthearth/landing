@@ -9,7 +9,7 @@ import { debounceTime, distinctUntilChanged, filter, switchMap, catchError, fina
 import { ConfirmDialogService } from '@shared/ui/confirm-dialog';
 import { RequestStatusService } from '@core/services/request-status.service';
 import { SettlementService } from '@entities/settlement';
-import { ISearchedUser } from '@entities/user';
+import { displayPlayerName, ISearchedUser } from '@entities/user';
 import {
     HungerGamesService,
     IMatchPlayer,
@@ -155,7 +155,7 @@ export class HungerGamesPanelComponent implements OnInit {
     /**
      * Результаты поиска игрока для добавления в матч.
      */
-    protected readonly searchResults = signal<ISearchedUser[]>([]);
+    protected readonly searchResults = signal<(ISearchedUser & { displayName: string })[]>([]);
 
     /**
      * Список наград для распределения при сбросе сезона.
@@ -190,7 +190,12 @@ export class HungerGamesPanelComponent implements OnInit {
                 takeUntilDestroyed(this.destroyRef)
             )
             .subscribe((result) => {
-                this.searchResults.set(result.users);
+                this.searchResults.set(
+                    result.users.map((user) => ({
+                        ...user,
+                        displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+                    }))
+                );
             });
 
         this.seasonSelectControl.valueChanges
@@ -456,6 +461,8 @@ export class HungerGamesPanelComponent implements OnInit {
             {
                 playerId: userId,
                 playerName: user.user_game_name,
+                displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+                nickname: user.user_game_name,
                 place: players.length + 1,
                 kills: 0,
             },

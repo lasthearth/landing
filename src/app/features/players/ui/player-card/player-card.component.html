@@ -1,16 +1,16 @@
-<a class="player-card lh-panel" [routerLink]="['/player', player().nickname]">
+<a class="player-card lh-panel" [routerLink]="['/player', player().userId]">
     <div class="player-card__head">
         <app-player-frame
             class="player-card__avatar"
             [src]="player().avatarUrl"
-            [alt]="player().nickname"
+            [alt]="displayName()"
             [frame]="look().frameId"
             [effect]="look().frameEffect"
             [compact]="true"
         />
 
         <div class="player-card__id">
-            <span class="player-card__name lh-display">{{ player().nickname }}</span>
+            <span class="player-card__name lh-display">{{ displayName() }}</span>
 
             <span class="player-card__status" [class.player-card__status--online]="player().isOnline">
                 <span class="player-card__dot" aria-hidden="true"></span>

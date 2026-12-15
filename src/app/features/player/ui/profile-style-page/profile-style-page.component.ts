@@ -45,8 +45,8 @@ export class ProfileStylePageComponent {
             filter(Boolean),
             take(1),
             switchMap(() => this.users.getPlayer$(this.users.userId)),
-            map((player) => player?.user_game_name ?? ''),
-            switchMap((name) => (name ? this.profiles.load(name) : of(null))),
+            map((player) => player?.user_id ?? ''),
+            switchMap((userId) => (userId ? this.profiles.load(userId) : of(null))),
             catchError(() => of(null))
         ),
         { initialValue: undefined }

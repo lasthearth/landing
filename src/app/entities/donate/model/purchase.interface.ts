@@ -20,6 +20,11 @@ export interface IPurchaseDto {
     player_name?: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    user_rp_name?: string | null;
+
+    /**
      * Идентификатор купленного товара.
      */
     item_id?: string;
@@ -90,9 +95,14 @@ export interface IPurchase {
     playerId: string;
 
     /**
-     * Игровой ник игрока.
+     * Имя персонажа, без него — игровой ник.
      */
     playerName: string;
+
+    /**
+     * Игровой ник для административных подписей.
+     */
+    playerNickname: string;
 
     /**
      * Идентификатор купленного товара.

@@ -15,6 +15,11 @@ export interface ISeasonResultEntryDto {
     player_name: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    user_rp_name?: string | null;
+
+    /**
      * Текущий рейтинг ELO.
      */
     elo: number;
@@ -54,9 +59,14 @@ export interface ISeasonResultEntry {
     playerId: string;
 
     /**
-     * Игровое имя игрока.
+     * Имя персонажа, без него — игровое имя.
      */
     playerName: string;
+
+    /**
+     * Игровой ник для административных подписей.
+     */
+    playerNickname: string;
 
     /**
      * Текущий рейтинг ELO.

@@ -46,6 +46,11 @@ export interface PlayerProfile {
     nickname: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    rpName: string;
+
+    /**
      * Идентификатор пользователя.
      */
     userId: string;

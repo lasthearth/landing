@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { UserService } from '@entities/user';
+import { displayPlayerName, UserService } from '@entities/user';
+import { WikiPlayer } from '../model/wiki-player.model';
 
 /**
  * Переводит идентификатор автора в игровое имя.
@@ -17,7 +18,7 @@ export class WikiAuthorNameService {
     /**
      * Уже разрешённые идентификаторы.
      */
-    private readonly names = signal<ReadonlyMap<string, string>>(new Map());
+    private readonly names = signal<ReadonlyMap<string, WikiPlayer>>(new Map());
 
     /**
      * Идентификаторы, запрос по которым уже идёт.
@@ -35,7 +36,17 @@ export class WikiAuthorNameService {
             return null;
         }
 
-        return this.names().get(id) ?? null;
+        return this.names().get(id)?.name ?? null;
+    }
+
+    /**
+     * Игрок для ссылки на профиль.
+     *
+     * @param id Идентификатор из разметки `player:`.
+     * @returns Имя и идентификатор или `null`, пока игрок не известен.
+     */
+    public player(id: string | null | undefined): WikiPlayer | null {
+        return id ? (this.names().get(id) ?? null) : null;
     }
 
     /**
@@ -45,7 +56,7 @@ export class WikiAuthorNameService {
      * @returns Готовое имя или пустая строка.
      */
     public label(id: string | null | undefined): string {
-        return (id && this.names().get(id)) || '';
+        return (id && this.names().get(id)?.name) || '';
     }
 
     /**
@@ -77,8 +88,10 @@ export class WikiAuthorNameService {
                 const next = new Map(current);
 
                 for (const player of players) {
-                    if (player.user_game_name) {
-                        next.set(player.user_id, player.user_game_name);
+                    const name = displayPlayerName(player.user_rp_name, player.user_game_name);
+
+                    if (name) {
+                        next.set(player.user_id, { userId: player.user_id, name });
                     }
                 }
 

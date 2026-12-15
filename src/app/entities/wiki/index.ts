@@ -6,6 +6,7 @@
 
 export * from './model/wiki-article.model';
 export * from './model/wiki.types';
+export type { WikiPlayer } from './model/wiki-player.model';
 export {
     mapArticleFromDto,
     mapDraftToDto,

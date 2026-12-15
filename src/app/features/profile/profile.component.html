@@ -1,4 +1,6 @@
 @let userName = userGameName$ | async;
+@let rpName = rpName$ | async;
+@let displayName = displayName$ | async;
 @let balance = balance$ | async;
 @let stats = playerStats$ | async;
 @let settlement = settlement$ | async;
@@ -45,7 +47,8 @@
                         [src]="userData().image || '/default-avatar.webp'"
                         [alt]="
                             userData().image
-                                ? ('profile.avatar.alt' | translate: { name: userName || userData().name })
+                                ? ('profile.avatar.alt'
+                                  | translate: { name: displayName || userName || userData().name })
                                 : ('profile.avatar.defaultAlt' | translate)
                         "
                     />
@@ -80,24 +83,47 @@
                             раньше справа от ника оставалась пустота, а кнопки висели внизу отдельно.
                         -->
                         <div class="profile-cover__top">
-                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
-                                <h1 class="profile-name">{{ userName || userData().name }}</h1>
-                                @if (userName) {
-                                    <button
-                                        type="button"
-                                        (click)="openDialogChangeUsername()"
-                                        class="profile-name__edit"
-                                        [title]="'profile.nickname.change' | translate"
-                                        [attr.aria-label]="'profile.nickname.changeAria' | translate"
-                                    >
-                                        <tui-icon icon="@tui.pencil" class="size-4!" />
-                                    </button>
-                                }
-                                <span class="profile-role">{{ getRoleName() | translate }}</span>
+                            <div class="flex min-w-0 flex-col gap-1">
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+                                    <h1 class="profile-name">{{ displayName || userName || userData().name }}</h1>
+                                    <span class="profile-role">{{ getRoleName() | translate }}</span>
+                                </div>
+                                <dl class="m-0 flex flex-col gap-1 text-sm">
+                                    <div class="flex flex-wrap items-baseline gap-x-2">
+                                        <dt class="text-ink-3">{{ "profile.rpName.label" | translate }}</dt>
+                                        <dd class="m-0 font-semibold text-lh-primary">
+                                            @if (rpName) {
+                                                {{ rpName }}
+                                            } @else {
+                                                {{ "profile.rpName.empty" | translate }}
+                                            }
+                                        </dd>
+                                    </div>
+                                    @if (!rpName) {
+                                        <p class="m-0 text-ink-3">{{ "profile.rpName.hint" | translate }}</p>
+                                    }
+                                    <div class="flex flex-wrap items-center gap-x-2">
+                                        <dt class="text-ink-3">{{ "player.nickname" | translate }}</dt>
+                                        <dd class="m-0 flex items-center gap-1 font-semibold text-lh-primary">
+                                            {{ userName || "—" }}
+                                            @if (userName) {
+                                                <button
+                                                    type="button"
+                                                    (click)="openDialogChangeUsername()"
+                                                    class="profile-name__edit"
+                                                    [title]="'profile.nickname.change' | translate"
+                                                    [attr.aria-label]="'profile.nickname.changeAria' | translate"
+                                                >
+                                                    <tui-icon icon="@tui.pencil" class="size-4!" />
+                                                </button>
+                                            }
+                                        </dd>
+                                    </div>
+                                </dl>
                             </div>
                             @if (self) {
                                 <div class="profile-public__actions">
-                                    <a class="lh-chip min-w-0" [routerLink]="['/player', self.nickname]">
+                                    <a class="lh-chip min-w-0" [routerLink]="['/player', self.userId]">
                                         <tui-icon icon="@tui.user-round" />
                                         <span class="truncate">{{ "player.publicProfile" | translate }}</span>
                                     </a>
@@ -106,8 +132,8 @@
                                         <span class="truncate">{{ "player.style.short" | translate }}</span>
                                     </a>
                                     <app-share-button
-                                        [url]="'/player/' + self.nickname"
-                                        [title]="self.nickname"
+                                        [url]="'/player/' + self.userId"
+                                        [title]="displayName || self.nickname"
                                         [iconOnly]="true"
                                     />
                                 </div>
@@ -195,7 +221,10 @@
             @if (verified && !compactHeader()) {
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <div class="profile-metric profile-metric--balance lh-reveal--scale" appReveal [appRevealDelay]="0">
-                        <img decoding="async" height="201" width="128"
+                        <img
+                            decoding="async"
+                            height="201"
+                            width="128"
                             src="/splinter-of-spark.webp"
                             [alt]="'profile.currency.shardAlt' | translate"
                             class="size-5 object-contain spark-glow"

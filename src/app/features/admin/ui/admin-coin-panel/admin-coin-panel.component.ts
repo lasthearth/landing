@@ -2,13 +2,13 @@ import { RelativeTimeComponent } from '@shared/ui/relative-time';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AsyncPipe } from '@angular/common';
-import { debounceTime, distinctUntilChanged, filter, switchMap, catchError, of, tap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, switchMap, catchError, of, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { TuiIcon, TuiLoader } from '@taiga-ui/core';
 import { SettlementService } from '@entities/settlement';
 import { DonateService, ITransaction } from '@entities/donate';
-import { ISearchedUser, UserService } from '@entities/user';
+import { displayPlayerName, ISearchedUser, UserService } from '@entities/user';
 import { RequestStatusService } from '@core/services/request-status.service';
 import { LHInputComponent } from '@shared/ui/lh-input/lh-input.component';
 import { ImageLoaderComponent } from '@shared/ui/image-loader';
@@ -113,7 +113,15 @@ export class AdminCoinPanelComponent {
         distinctUntilChanged(),
         filter((term): term is string => term.length >= 2),
         switchMap((term) =>
-            this.settlementService.searchUser$(term).pipe(catchError(() => of({ users: [] })))
+            this.settlementService.searchUser$(term).pipe(
+                catchError(() => of({ users: [] })),
+                map((response) => ({
+                    users: response.users.map((user) => ({
+                        ...user,
+                        displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+                    })),
+                }))
+            )
         )
     );
 
@@ -126,6 +134,8 @@ export class AdminCoinPanelComponent {
         this.selectedPlayer.set({
             playerId: user.user_id,
             playerName: user.user_game_name,
+            displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+            nickname: user.user_game_name,
             avatar: resolveAvatarUrl(user?.avatar),
         });
         this.searchControl.setValue('');
@@ -220,8 +230,8 @@ export class AdminCoinPanelComponent {
                 this.requestStatus.handleError(),
                 this.requestStatus.handleSuccess(
                     type === 'add'
-                        ? this.i18n.translate('admin.coins.addedSuccess', { amount, playerName: player.playerName })
-                        : this.i18n.translate('admin.coins.deductedSuccess', { amount, playerName: player.playerName })
+                        ? this.i18n.translate('admin.coins.addedSuccess', { amount, playerName: player.displayName })
+                        : this.i18n.translate('admin.coins.deductedSuccess', { amount, playerName: player.displayName })
                 ),
                 tap(() => {
                     this.amountControl.reset('');

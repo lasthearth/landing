@@ -1,13 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    computed,
-    DestroyRef,
-    inject,
-    input,
-    output,
-    signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { TuiHint, TuiIcon } from '@taiga-ui/core';
 import { catchError, finalize, of, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,6 +10,7 @@ import { IPlayerStats } from '../../model/i-player-stats';
 import { UserService } from '../../api/user.service';
 import { RouterLink } from '@angular/router';
 import { PlayerAvatarComponent, PlayerLookService } from '@entities/player-style';
+import { displayPlayerName } from '../../lib/display-player-name.function';
 
 /**
  * Чип игрока для списков населения надела.
@@ -59,6 +51,13 @@ export class PlayerChipComponent {
      * Данные игрока (имя, аватар, статус онлайна).
      */
     public readonly player = input.required<IPlayer>();
+
+    /**
+     * Имя персонажа или игровой ник, если имя персонажа не задано.
+     */
+    protected readonly displayName = computed(() =>
+        displayPlayerName(this.player().user_rp_name, this.player().user_game_name)
+    );
 
     /**
      * Признак лидера (владельца) надела — влияет на бейдж короны и тон чипа.

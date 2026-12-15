@@ -57,7 +57,7 @@ export const serverRoutes: ServerRoute[] = [
     { path: 'wiki/:slug', renderMode: RenderMode.Server },
     { path: 'news/:id', renderMode: RenderMode.Server },
     { path: 'settlements/:id', renderMode: RenderMode.Server },
-    { path: 'player/:nick', renderMode: RenderMode.Server },
+    { path: 'player/:userId', renderMode: RenderMode.Server },
     // Список модов ведут в админке, он меняется без выкладки сайта.
     { path: 'mods', renderMode: RenderMode.Server },
     // Карта: глашатаев ставят в игре, позиция меняется без выкладки. При пререндере

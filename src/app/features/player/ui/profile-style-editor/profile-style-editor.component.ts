@@ -20,6 +20,7 @@ import {
     StyleStats,
 } from '@entities/player-style';
 import { DonateService } from '@entities/donate';
+import { displayPlayerName } from '@entities/user';
 import { ConfirmDialogService } from '@shared/ui/confirm-dialog';
 import { TuiIcon } from '@taiga-ui/core';
 import { catchError, filter, map, Observable, of, switchMap } from 'rxjs';
@@ -50,6 +51,11 @@ export class ProfileStyleEditorComponent {
      * Свой профиль игрока.
      */
     public readonly profile = input.required<PlayerProfile>();
+
+    /**
+     * Имя персонажа, а если оно не задано — игровой ник.
+     */
+    protected readonly displayName = computed(() => displayPlayerName(this.profile().rpName, this.profile().nickname));
 
     /**
      * От чего зависят открытые элементы: с сервера, а пока он не ответил —
@@ -157,7 +163,10 @@ export class ProfileStyleEditorComponent {
     private pending = 0;
 
     public constructor() {
-        this.looks.loadMyStanding().pipe(takeUntilDestroyed()).subscribe({ error: () => undefined });
+        this.looks
+            .loadMyStanding()
+            .pipe(takeUntilDestroyed())
+            .subscribe({ error: () => undefined });
         this.donate
             .getMyBalance$()
             .pipe(

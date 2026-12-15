@@ -29,6 +29,11 @@ export const PROFILE_I18N = {
                 change: 'Изменить ник',
                 changeAria: 'Изменить игровой ник',
             },
+            rpName: {
+                label: 'Имя персонажа',
+                empty: 'не задано',
+                hint: 'Имя персонажа задаётся в игре.',
+            },
             settlement: {
                 label: 'Надел',
                 noSettlement: 'Нет надела',
@@ -226,7 +231,7 @@ export const PROFILE_I18N = {
             },
             statistics: {
                 title: 'Рейтинг игроков',
-                avatarAlt: 'Аватар игрока',
+                avatarAlt: 'Аватар игрока {{name}}',
                 tabs: {
                     deaths: 'По смертям',
                     hours: 'По онлайну',
@@ -276,6 +281,11 @@ export const PROFILE_I18N = {
                 label: 'Game nickname',
                 change: 'Change nickname',
                 changeAria: 'Change game nickname',
+            },
+            rpName: {
+                label: 'Character name',
+                empty: 'not set',
+                hint: 'Set the character name in game.',
             },
             settlement: {
                 label: 'Settlement',
@@ -475,7 +485,7 @@ export const PROFILE_I18N = {
             },
             statistics: {
                 title: 'Player rating',
-                avatarAlt: 'Player avatar',
+                avatarAlt: 'Player avatar: {{name}}',
                 tabs: {
                     deaths: 'By deaths',
                     hours: 'By online time',

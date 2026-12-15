@@ -229,7 +229,11 @@ export class SettlementsComponent {
 
             return (
                 getSettlementDisplayName(item).toLowerCase().includes(query) ||
-                item.players.some((player) => player.user_game_name?.toLowerCase().includes(query))
+                item.players.some(
+                    (player) =>
+                        player.user_game_name?.toLowerCase().includes(query) ||
+                        player.user_rp_name?.toLowerCase().includes(query)
+                )
             );
         });
     });

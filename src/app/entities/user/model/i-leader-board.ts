@@ -8,6 +8,12 @@ export interface ILeaderBoard {
     name: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     * Показываем его вместо ника.
+     */
+    user_rp_name?: string;
+
+    /**
      * Количество смертей.
      */
     deaths: number;

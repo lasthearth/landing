@@ -8,7 +8,7 @@ import {
     TemplateRef,
     ViewChild,
 } from '@angular/core';
-import { UserService } from '@entities/user';
+import { displayPlayerName, UserService } from '@entities/user';
 import { IUser } from '@entities/user';
 import { AsyncPipe } from '@angular/common';
 import { HttpContext } from '@angular/common/http';
@@ -63,7 +63,8 @@ import { ProfileWaitingComponent } from './ui/profile-waiting/profile-waiting.co
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { bannerById, PlayerAvatarComponent, PlayerLookService, ProfileBannerComponent } from '@entities/player-style';
 @Component({
-    imports: [AmountPipe,
+    imports: [
+        AmountPipe,
         TuiIcon,
         RouterOutlet,
         AsyncPipe,
@@ -187,7 +188,8 @@ export class ProfileComponent {
                 catchError(() => of(null)),
                 defaultIfEmpty(null)
             );
-        })
+        }),
+        shareReplay({ bufferSize: 1, refCount: true })
     );
 
     protected readonly userGameName$ = this.player$.pipe(
@@ -196,13 +198,29 @@ export class ProfileComponent {
     );
 
     /**
+     * Имя персонажа текущего пользователя; пусто — оно ещё не задано в игре.
+     */
+    protected readonly rpName$ = this.player$.pipe(
+        map((data) => data?.user_rp_name?.trim() ?? ''),
+        shareReplay({ bufferSize: 1, refCount: true })
+    );
+
+    /**
+     * Имя персонажа для заголовка, а если оно не задано — игровой ник.
+     */
+    protected readonly displayName$ = this.player$.pipe(
+        map((data) => displayPlayerName(data?.user_rp_name, data?.user_game_name)),
+        shareReplay({ bufferSize: 1, refCount: true })
+    );
+
+    /**
      * Публичный профиль игрока: места в рейтинге и значки.
      * Грузится отдельно и не задерживает показ профиля.
      */
-    protected readonly selfProfile$: Observable<PlayerProfile | null> = this.userGameName$.pipe(
-        switchMap((name) =>
-            name
-                ? this.playerProfiles.load(name).pipe(
+    protected readonly selfProfile$: Observable<PlayerProfile | null> = this.player$.pipe(
+        switchMap((player) =>
+            player?.user_id
+                ? this.playerProfiles.load(player.user_id).pipe(
                       catchError(() => of(null)),
                       startWith(null)
                   )

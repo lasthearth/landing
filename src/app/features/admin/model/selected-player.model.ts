@@ -13,6 +13,16 @@ export interface ISelectedPlayer {
     playerName: string;
 
     /**
+     * Имя персонажа для показа.
+     */
+    displayName: string;
+
+    /**
+     * Игровой ник для показа и служебных подписей.
+     */
+    nickname: string;
+
+    /**
      * URL аватара пользователя.
      */
     avatar?: string;

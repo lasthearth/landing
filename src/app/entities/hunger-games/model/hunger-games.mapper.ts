@@ -2,6 +2,7 @@ import { ISeasonInfoDto, ISeasonInfo } from './season-info.interface';
 import { ISeasonResultEntryDto, ISeasonResultEntry } from './season-result-entry.interface';
 import { ILeaderboardEntryDto, ILeaderboardEntry } from './leaderboard-entry.interface';
 import { IMatchPlayerDto, IMatchPlayer } from './match-result-request.interface';
+import { displayPlayerName } from '@entities/user';
 
 /**
  * Преобразует строковую дату в объект Date.
@@ -72,7 +73,8 @@ export function mapDtoToSeasonInfo(dto: ISeasonInfoDto): ISeasonInfo {
 export function mapDtoToSeasonResultEntry(dto: ISeasonResultEntryDto): ISeasonResultEntry {
     return {
         playerId: dto.player_id,
-        playerName: dto.player_name,
+        playerName: displayPlayerName(dto.user_rp_name, dto.player_name),
+        playerNickname: dto.player_name,
         elo: dto.elo,
         wins: dto.wins,
         kills: dto.kills,

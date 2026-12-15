@@ -27,6 +27,7 @@ import { LHInputComponent } from '@shared/ui/lh-input/lh-input.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state';
 import { DIPLOMACY_OPTIONS } from '../../config/diplomacy-options.constant';
 import { DeleteSettlementDialogComponent } from '../delete-settlement-dialog/delete-settlement-dialog.component';
+import { adminPlayerName } from '../../lib/admin-player-name.function';
 
 /**
  * Панель администрирования наделов.
@@ -402,7 +403,12 @@ export class SettlementAdminPanelComponent {
             )
             .subscribe((players) =>
                 this.memberNames.set(
-                    Object.fromEntries(players.map((player) => [player.user_id, player.user_game_name]))
+                    Object.fromEntries(
+                        players.map((player) => [
+                            player.user_id,
+                            adminPlayerName(player.user_rp_name, player.user_game_name),
+                        ])
+                    )
                 )
             );
     }

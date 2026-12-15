@@ -21,6 +21,7 @@ import { Subscription } from 'rxjs';
 import { I18nService, TranslatePipe } from '@core/i18n';
 import { WikiHeading } from '@entities/wiki';
 import { SettlementService } from '@entities/settlement';
+import { displayPlayerName } from '@entities/user';
 import {
     WIKI_CALLOUTS,
     WIKI_COMMANDS,
@@ -72,6 +73,7 @@ interface SuggestItem {
 interface PlayerResult {
     readonly user_id: string;
     readonly user_game_name: string;
+    readonly user_rp_name?: string;
 }
 
 /**
@@ -302,8 +304,8 @@ export class WikiMarkupInputComponent {
             return this.playerResults().map((player) => ({
                 key: player.user_id,
                 icon: '@tui.user',
-                label: player.user_game_name,
-                hint: `/player/${player.user_game_name}`,
+                label: displayPlayerName(player.user_rp_name, player.user_game_name),
+                hint: `/player/${player.user_id}`,
                 run: () => this.completeLink(state, `player:${player.user_id}`),
             }));
         }

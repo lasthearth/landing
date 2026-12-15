@@ -22,6 +22,7 @@ export { NICKNAME_ADMIN_LIMITS } from './config/nickname-admin-limits.constant';
 export { NICKNAME_ADMIN_SCOPES } from './config/nickname-admin-scopes.constant';
 export { getNicknameCooldownEnd } from './lib/nickname-cooldown.function';
 export { sanitizeNickname } from './lib/sanitize-nickname.function';
+export { displayPlayerName } from './lib/display-player-name.function';
 export type { PlayerListItem, PlayersPage } from './model/players-page';
 export type { LastSeenFilter, PlayerSort, PlayersQuery } from './model/players-query';
 export { PLAYERS_PAGE_SIZE } from './config/players-page-size.constant';

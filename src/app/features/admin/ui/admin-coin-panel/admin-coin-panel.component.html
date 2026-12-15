@@ -26,7 +26,12 @@
                                 objectFit="cover"
                                 [alt]="'admin.common.avatarAlt' | translate"
                             />
-                            <span class="text-lh-primary font-medium">{{ user.user_game_name }}</span>
+                            <span class="flex flex-col">
+                                <span class="text-lh-primary font-medium">{{ user.displayName }}</span>
+                                @if (user.user_rp_name) {
+                                    <span class="text-base text-lh-primary/60">{{ user.user_game_name }}</span>
+                                }
+                            </span>
                         </div>
                     } @empty {
                         <app-empty-state
@@ -51,7 +56,8 @@
                         [alt]="'admin.common.avatarAlt' | translate"
                     />
                     <div class="flex flex-col">
-                        <span class="text-xl font-bold text-lh-primary">{{ selectedPlayer()?.playerName }}</span>
+                        <span class="text-xl font-bold text-lh-primary">{{ selectedPlayer()?.displayName }}</span>
+                        <span class="text-base text-lh-primary/60">{{ selectedPlayer()?.nickname }}</span>
                         <span class="text-base text-lh-primary/60 font-mono">{{ selectedPlayer()?.playerId }}</span>
                     </div>
                 </div>

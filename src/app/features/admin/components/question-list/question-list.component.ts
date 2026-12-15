@@ -5,6 +5,7 @@ import { RuleQuestionApiService, mapDtoToRuleQuestion, RuleQuestion } from '@ent
 import { UserService } from '@entities/user';
 import { ConfirmDialogService } from '@shared/ui/confirm-dialog';
 import { I18nService, TranslatePipe } from '@core/i18n';
+import { adminPlayerName } from '../../lib/admin-player-name.function';
 
 /**
  * Компонент списка вопросов правил для администратора.
@@ -113,7 +114,12 @@ export class QuestionListComponent {
                 .subscribe((players) => {
                     this.userNames.update((names) => ({
                         ...names,
-                        ...Object.fromEntries(players.map((p) => [p.user_id, p.user_game_name])),
+                        ...Object.fromEntries(
+                            players.map((p) => [
+                                p.user_id,
+                                adminPlayerName(p.user_rp_name, p.user_game_name),
+                            ])
+                        ),
                     }));
                 });
         });
