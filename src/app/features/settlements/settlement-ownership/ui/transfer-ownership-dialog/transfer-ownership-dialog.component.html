@@ -7,16 +7,16 @@
         <p class="lh-dialog-text">{{ 'settlements.ownership.dialog.noCandidates' | translate }}</p>
     } @else {
         <ul class="flex flex-col gap-1">
-            @for (player of candidates(); track player.user_id) {
+            @for (candidate of candidates(); track candidate.player.user_id) {
                 <li>
                     <button
                         type="button"
                         class="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-lg text-ink-2 hover:bg-surface-3"
-                        [class.bg-surface-3]="selectedUserId() === player.user_id"
-                        [attr.aria-pressed]="selectedUserId() === player.user_id"
-                        (click)="select(player.user_id)"
+                        [class.bg-surface-3]="selectedUserId() === candidate.player.user_id"
+                        [attr.aria-pressed]="selectedUserId() === candidate.player.user_id"
+                        (click)="select(candidate.player.user_id)"
                     >
-                        {{ player.user_game_name }}
+                        {{ candidate.name }}
                     </button>
                 </li>
             }

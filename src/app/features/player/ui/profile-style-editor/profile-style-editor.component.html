@@ -48,7 +48,7 @@
                 [effect]="style().frameEffect"
             />
             <div class="style-preview__info">
-                <span class="style-preview__name lh-display">{{ profile().nickname }}</span>
+                <span class="style-preview__name lh-display">{{ displayName() }}</span>
                 @if (title(); as t) {
                     <span class="style-preview__title" [class]="'style-preview__title style-preview__title--' + t.tier">
                         <tui-icon [icon]="t.icon" class="size-3.5!" />
@@ -65,7 +65,14 @@
             {{ "player.style.banner" | translate }}
             @if (balance() !== null) {
                 <span class="style-editor__balance">
-                    <img decoding="async" height="201" width="128" src="/splinter-of-spark.webp" alt="" class="style-banner__shard" />
+                    <img
+                        decoding="async"
+                        height="201"
+                        width="128"
+                        src="/splinter-of-spark.webp"
+                        alt=""
+                        class="style-banner__shard"
+                    />
                     {{ "player.style.buy.balance" | translate: { coins: balance() } }}
                 </span>
             }
@@ -86,7 +93,14 @@
                         <app-profile-banner class="size-full" [banner]="item" [compact]="true" />
                         @if (item.lock && item.price) {
                             <span class="style-banner__price">
-                                <img decoding="async" height="201" width="128" src="/splinter-of-spark.webp" alt="" class="style-banner__shard" />
+                                <img
+                                    decoding="async"
+                                    height="201"
+                                    width="128"
+                                    src="/splinter-of-spark.webp"
+                                    alt=""
+                                    class="style-banner__shard"
+                                />
                                 {{ item.price | amount }}
                             </span>
                         } @else if (item.lock) {
@@ -96,7 +110,10 @@
                     <span class="style-item__name">{{ "player.style.banners." + item.key | translate }}</span>
                     @if (item.lock && item.price) {
                         <span class="style-item__hint style-item__hint--buy">
-                            {{ (buying() === item.id ? "player.style.buy.buying" : "player.style.buy.action") | translate }}
+                            {{
+                                (buying() === item.id ? "player.style.buy.buying" : "player.style.buy.action")
+                                    | translate
+                            }}
                         </span>
                     } @else if (item.lock; as lock) {
                         <span class="style-item__hint">{{ lock.key | translate: lock.params }}</span>
@@ -130,7 +147,7 @@
                         }
                     </span>
                     <span class="style-item__name">{{ "player.style.bannerEffects." + item.id | translate }}</span>
-                    @if (banner().id === 'none') {
+                    @if (banner().id === "none") {
                         <span class="style-item__hint">{{ "player.style.bannerEffects.needBanner" | translate }}</span>
                     } @else if (item.lock; as lock) {
                         <span class="style-item__hint">{{ lock.key | translate: lock.params }}</span>
@@ -250,7 +267,7 @@
                 <tui-icon icon="@tui.rotate-ccw" class="size-4!" />
                 {{ "player.style.reset" | translate }}
             </button>
-            <a class="lh-cta" [routerLink]="['/player', profile().nickname]">
+            <a class="lh-cta" [routerLink]="['/player', profile().userId]">
                 <tui-icon icon="@tui.eye" class="size-4!" />
                 {{ "player.style.open" | translate }}
             </a>

@@ -170,7 +170,12 @@
                                         objectFit="cover"
                                         [alt]="'admin.common.avatarAlt' | translate"
                                     />
-                                    <span class="text-2xl font-medium text-ink">{{ user.user_game_name }}</span>
+                                    <span class="flex flex-col">
+                                        <span class="text-2xl font-medium text-ink">{{ user.displayName }}</span>
+                                        @if (user.user_rp_name) {
+                                            <span class="text-lg text-ink-3">{{ user.user_game_name }}</span>
+                                        }
+                                    </span>
                                 </div>
                             }
                         </div>
@@ -193,7 +198,8 @@
                                 class="grid grid-cols-[1fr_auto_auto_auto] gap-2 items-center p-2 rounded-lg bg-surface/30 border border-line/50"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <span class="text-lg font-medium truncate text-ink">{{ player.playerName }}</span>
+                                    <span class="text-lg font-medium truncate text-ink">{{ player.displayName }}</span>
+                                    <span class="text-base truncate text-ink-3">{{ player.nickname }}</span>
                                 </div>
                                 <div class="w-16 text-center">
                                     <lh-input
@@ -293,7 +299,12 @@
                                         >
                                             {{ entry.rank ?? idx + 1 }}
                                         </td>
-                                        <td class="p-4 text-lh-primary font-medium">{{ entry.playerName }}</td>
+                                        <td class="p-4 text-lh-primary font-medium">
+                                            {{ entry.playerName }}
+                                            @if (entry.playerNickname && entry.playerNickname !== entry.playerName) {
+                                                <span class="block text-base text-ink-3">{{ entry.playerNickname }}</span>
+                                            }
+                                        </td>
                                         <td class="p-4 text-lh-accent text-center font-bold">{{ entry.elo | amount }}</td>
                                         <td class="p-4 text-lh-primary text-center">{{ entry.wins }}</td>
                                         <td class="p-4 text-lh-primary text-center">{{ entry.kills | amount }}</td>
@@ -353,7 +364,12 @@
                                         >
                                             {{ entry.rank ?? idx + 1 }}
                                         </td>
-                                        <td class="p-4 text-lh-primary font-medium">{{ entry.playerName }}</td>
+                                        <td class="p-4 text-lh-primary font-medium">
+                                            {{ entry.playerName }}
+                                            @if (entry.playerNickname && entry.playerNickname !== entry.playerName) {
+                                                <span class="block text-base text-ink-3">{{ entry.playerNickname }}</span>
+                                            }
+                                        </td>
                                         <td class="p-4 text-lh-accent text-center font-bold">{{ entry.elo | amount }}</td>
                                         <td class="p-4 text-lh-primary text-center">{{ entry.wins }}</td>
                                         <td class="p-4 text-lh-primary text-center">{{ entry.kills | amount }}</td>

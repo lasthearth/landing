@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TuiDialogContext } from '@taiga-ui/core';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
 import { getOwnerIds, ISettlement } from '@entities/settlement';
-import { IPlayer } from '@entities/user';
+import { displayPlayerName } from '@entities/user';
 import { TranslatePipe } from '@core/i18n';
 import { TransferOwnershipDialogData } from '../../model/transfer-ownership-dialog-data';
 
@@ -41,10 +41,15 @@ export class TransferOwnershipDialogComponent {
      * Участники, которым можно передать владение.
      * Действующие владельцы исключены: передача им ничего не меняет.
      */
-    protected readonly candidates: Signal<IPlayer[]> = computed(() => {
+    protected readonly candidates = computed(() => {
         const owners = getOwnerIds(this.settlement);
 
-        return this.context.data.players.filter((player) => !owners.includes(player.user_id));
+        return this.context.data.players
+            .filter((player) => !owners.includes(player.user_id))
+            .map((player) => ({
+                player,
+                name: displayPlayerName(player.user_rp_name, player.user_game_name),
+            }));
     });
 
     /**

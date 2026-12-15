@@ -251,6 +251,7 @@ POST /donate/shop/items/{id}:buy   → DonateService.buyItem$(itemId)
 ```ts
 interface LeaderboardEntry {
     name: string;
+    user_rp_name?: string;
     deaths: number;
     kills: number;
     hours_played: number;
@@ -439,6 +440,7 @@ interface LeaderboardResponse {
 
 - `filter`: `integer` (enum); по умолчанию сортировка по убийствам.
 - `limit`: максимум записей; по умолчанию 25.
+- `user_rp_name`: имя персонажа, пусто пока игрок его не задал; сайт показывает его вместо `name`.
 
 ---
 
@@ -974,6 +976,7 @@ interface UserImage {
 interface User {
     user_id: string;
     user_game_name: string;
+    user_rp_name?: string;
     avatar: UserImage;
     user_name: string;
     previous_nickname?: string;
@@ -981,6 +984,14 @@ interface User {
     is_online: boolean;
 }
 ```
+
+#### Имена игроков на сайте
+
+- `user_rp_name` — имя персонажа, которое игрок задаёт в игре. Поле есть у `User` (профиль, `batchGet`, поиск), у строки списка игроков `GET /v1/players`, у записи лидерборда и рядом с `player_name` в донате и «Голодных играх».
+- Правило показа одно: `displayPlayerName(rpName, gameName)` из `@entities/user` — имя персонажа, а если его нет, игровой ник.
+- Ник чужого игрока не показываем. Свой ник игрок видит в своём профиле рядом с «Имя персонажа»; в админке ник и имя персонажа идут вместе.
+- Публичный профиль — `/player/<user_id>`, а не по нику. Адрес `/player/<ник>` профиль не открывает: по игровому нику нельзя найти страницу персонажа. В вики `player:<ник>` без известного `user_id` рисует текст без ссылки.
+- Поиск игроков в списке и в подсказках ищет по нику и по имени персонажа; идентификатором для бэкенда остаётся ник или `user_id`.
 
 **`AdminChangeNicknameRequest` / `AdminChangeNicknameResponse`**
 

@@ -38,6 +38,7 @@ import { RelativeTimeComponent } from '@shared/ui/relative-time';
 import { AdminListSkeletonComponent } from '@shared/ui/skeletons';
 import { TuiIcon } from '@taiga-ui/core';
 import { catchError, EMPTY, filter, fromEvent, map, Observable, of, startWith, switchMap, timer } from 'rxjs';
+import { adminPlayerName } from '../../lib/admin-player-name.function';
 
 /**
  * Как часто обновлять входящие и открытое обращение, пока вкладка видна (мс).
@@ -208,11 +209,19 @@ export class TicketsInboxComponent {
     });
 
     /**
-     * Ник автора открытого обращения.
+     * Отображаемое имя автора открытого обращения.
      */
     protected readonly authorName = computed(() => {
         const ticket = this.selected();
         return ticket ? (this.people()[ticket.authorId]?.name ?? '') : '';
+    });
+
+    /**
+     * Игровой ник автора для модерации.
+     */
+    protected readonly authorNickname = computed(() => {
+        const ticket = this.selected();
+        return ticket ? (this.people()[ticket.authorId]?.nickname ?? '') : '';
     });
 
     public constructor() {
@@ -397,7 +406,8 @@ export class TicketsInboxComponent {
      * @returns Ник или пустая строка.
      */
     protected nameOf(id: string): string {
-        return this.people()[id]?.name ?? '';
+        const person = this.people()[id];
+        return person ? adminPlayerName(person.name, person.nickname) : '';
     }
 
     /**

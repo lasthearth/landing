@@ -380,7 +380,7 @@ export class WikiEditorPageComponent {
         renderWikiMarkdown(this.bodyForRender(), {
             resolveArticle: this.resolveTitle(),
             // Ссылка [[player:id]] показывает текущий ник: id не меняется при смене ника.
-            resolvePlayer: (id) => this.authorNames.name(id),
+            resolvePlayer: (id) => this.authorNames.player(id),
             labels: this.renderLabels(),
         })
     );

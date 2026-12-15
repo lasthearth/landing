@@ -80,11 +80,7 @@ const STATIC_PAGES = {
  * @returns {string} Значение, безопасное внутри тега.
  */
 function escapeXml(value) {
-    return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /**
@@ -255,13 +251,13 @@ async function readSettlements() {
 /**
  * Читает игроков из таблицы лидеров — тех, у кого есть часы в игре.
  *
- * @returns {Promise<Array<{ name: string, hours_played?: number|string, last_online?: string }>>} Игроки.
+ * @returns {Promise<Array<{ user_id: string, hours_played?: number|string, last_online?: string }>>} Игроки.
  */
 async function readPlayers() {
     const data = await api('/leaderboard?filter=LEADERBOARD_FILTER_KILLS&limit=1000');
     const entries = Array.isArray(data.entries) ? data.entries : [];
 
-    return entries.filter((entry) => Number(entry.hours_played ?? 0) >= PLAYER_MIN_HOURS && entry.name);
+    return entries.filter((entry) => Number(entry.hours_played ?? 0) >= PLAYER_MIN_HOURS && entry.user_id);
 }
 
 /**
@@ -471,7 +467,7 @@ async function main() {
 
     for (const player of players) {
         entries.push({
-            loc: `${SITE_URL}/player/${encodeURIComponent(player.name)}`,
+            loc: `${SITE_URL}/player/${encodeURIComponent(player.user_id)}`,
             lastmod: lastmod(player.last_online, stamp),
             changefreq: 'weekly',
             priority: '0.4',

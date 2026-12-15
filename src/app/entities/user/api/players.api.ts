@@ -104,6 +104,7 @@ export class PlayersApiService {
         return {
             userId: item.user_id,
             nickname: item.nickname || item.user_game_name || '',
+            rpName: item.user_rp_name ?? '',
             avatarUrl:
                 item.avatar?.original || item.avatar?.x96 || item.avatar?.x48 || '/default-avatar.webp',
             isOnline: !!item.is_online,

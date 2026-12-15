@@ -38,7 +38,7 @@ import {
     SettlementDisplayNamePipe,
     SettlementService,
 } from '@entities/settlement';
-import { IPlayer, PlayerChipComponent, UserService } from '@entities/user';
+import { displayPlayerName, IPlayer, PlayerChipComponent, UserService } from '@entities/user';
 import { SettlementTagComponent, SettlementTagStore } from '@entities/settlement-tag';
 import { MediaService } from '@entities/media';
 import { SKIP_ERROR_ALERT } from '@core/interceptors/error.interceptor';
@@ -595,7 +595,7 @@ export class SettlementComponent {
         const data: MemberRolesDialogData = {
             settlement,
             userId: targetUserId,
-            memberName: player?.user_game_name ?? '',
+            memberName: player ? displayPlayerName(player.user_rp_name, player.user_game_name) : '',
             toggle: (roleId, granted) =>
                 (granted
                     ? this.settlementService.assignMemberRole$(settlement.id, targetUserId, roleId)
@@ -1001,7 +1001,10 @@ export class SettlementComponent {
                     .subscribe((players) =>
                         this.invitedNames.set(
                             Object.fromEntries(
-                                players.map((player) => [player.user_id, player.user_game_name])
+                                players.map((player) => [
+                                    player.user_id,
+                                    displayPlayerName(player.user_rp_name, player.user_game_name),
+                                ])
                             )
                         )
                     );

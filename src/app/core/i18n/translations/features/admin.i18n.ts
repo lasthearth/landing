@@ -61,6 +61,8 @@ export const ADMIN_I18N = {
                 delete: 'Удалить',
                 edit: 'Редактировать',
                 player: 'Игрок',
+                rpName: 'Имя персонажа',
+                nickname: 'Игровой ник',
             },
             playerForms: {
                 emptyTitle: 'Анкеты игроков отсутствуют',
@@ -516,6 +518,8 @@ export const ADMIN_I18N = {
                 delete: 'Delete',
                 edit: 'Edit',
                 player: 'Player',
+                rpName: 'Character name',
+                nickname: 'In-game nickname',
             },
             playerForms: {
                 emptyTitle: 'No player applications',

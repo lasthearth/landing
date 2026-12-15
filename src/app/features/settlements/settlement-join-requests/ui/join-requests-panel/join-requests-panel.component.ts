@@ -15,7 +15,7 @@ import { HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { catchError, of, tap } from 'rxjs';
 import { TuiIcon } from '@taiga-ui/core';
 import { IJoinRequest, ISettlement, SettlementService } from '@entities/settlement';
-import { IPlayer, UserService } from '@entities/user';
+import { displayPlayerName, IPlayer, UserService } from '@entities/user';
 import { SKIP_ERROR_ALERT } from '@core/interceptors/error.interceptor';
 import { I18nService, TranslatePipe } from '@core/i18n';
 import { RequestStatusService } from '@core/services/request-status.service';
@@ -220,7 +220,12 @@ export class JoinRequestsPanelComponent implements OnInit {
             .pipe(catchError(() => of([] as IPlayer[])))
             .subscribe((players) =>
                 this.names.set(
-                    Object.fromEntries(players.map((player) => [player.user_id, player.user_game_name]))
+                    Object.fromEntries(
+                        players.map((player) => [
+                            player.user_id,
+                            displayPlayerName(player.user_rp_name, player.user_game_name),
+                        ])
+                    )
                 )
             );
     }

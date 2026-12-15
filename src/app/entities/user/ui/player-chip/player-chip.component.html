@@ -13,15 +13,15 @@
                 class="player-tooltip__avatar"
                 [userId]="player().user_id"
                 [src]="tooltipAvatarUrl()"
-                [alt]="player().user_game_name"
+                [alt]="displayName()"
             />
             <div class="player-tooltip__ident">
-                <span class="player-tooltip__name">{{ player().user_game_name }}</span>
+                <span class="player-tooltip__name">{{ displayName() }}</span>
                 <span class="player-tooltip__badges">
                     @if (isLeader()) {
                         <span class="player-tooltip__role">
                             <tui-icon icon="@tui.crown" class="player-tooltip__role-icon" />
-                            {{ 'settlements.player.leader' | translate }}
+                            {{ "settlements.player.leader" | translate }}
                         </span>
                     }
                     @for (roleName of memberRoleNames(); track roleName) {
@@ -33,7 +33,7 @@
                             [class.player-tooltip__status-dot--online]="player().is_online"
                         ></span>
                         {{
-                            (player().is_online ? 'settlements.player.online' : 'settlements.player.offline')
+                            (player().is_online ? "settlements.player.online" : "settlements.player.offline")
                                 | translate
                         }}
                     </span>
@@ -42,37 +42,37 @@
         </div>
 
         @if (statsLoading()) {
-            <div class="player-tooltip__hint">{{ 'settlements.player.loading' | translate }}</div>
+            <div class="player-tooltip__hint">{{ "settlements.player.loading" | translate }}</div>
         } @else if (stats(); as s) {
             <dl class="player-tooltip__stats">
                 <div class="player-tooltip__stat">
-                    <dt>{{ 'settlements.player.stats.hours' | translate }}</dt>
+                    <dt>{{ "settlements.player.stats.hours" | translate }}</dt>
                     <dd>{{ s.hours_played | amount }}</dd>
                 </div>
                 <div class="player-tooltip__stat">
-                    <dt>{{ 'settlements.player.stats.kills' | translate }}</dt>
+                    <dt>{{ "settlements.player.stats.kills" | translate }}</dt>
                     <dd>{{ s.players_killed }}</dd>
                 </div>
                 <div class="player-tooltip__stat">
-                    <dt>{{ 'settlements.player.stats.deaths' | translate }}</dt>
+                    <dt>{{ "settlements.player.stats.deaths" | translate }}</dt>
                     <dd>{{ s.death_count }}</dd>
                 </div>
             </dl>
             @if (!player().is_online && s.last_online) {
                 <div class="player-tooltip__rank">
                     <tui-icon icon="@tui.clock" class="player-tooltip__rank-icon" />
-                    {{ 'settlements.player.lastOnline' | translate }}
+                    {{ "settlements.player.lastOnline" | translate }}
                     <time [appRelativeTime]="s.last_online"></time>
                 </div>
             }
             @if (s.hours_rank && s.total_players) {
                 <div class="player-tooltip__rank">
                     <tui-icon icon="@tui.trophy" class="player-tooltip__rank-icon" />
-                    {{ 'settlements.player.hoursRank' | translate: { rank: s.hours_rank, total: s.total_players } }}
+                    {{ "settlements.player.hoursRank" | translate: { rank: s.hours_rank, total: s.total_players } }}
                 </div>
             }
         } @else {
-            <div class="player-tooltip__hint">{{ 'settlements.player.noStats' | translate }}</div>
+            <div class="player-tooltip__hint">{{ "settlements.player.noStats" | translate }}</div>
         }
     </div>
 </ng-template>
@@ -90,7 +90,7 @@
             class="player-chip__avatar"
             [userId]="player().user_id"
             [src]="avatarUrl()"
-            [alt]="player().user_game_name"
+            [alt]="displayName()"
             [animated]="false"
             [compact]="true"
         />
@@ -105,10 +105,11 @@
     }
     <a
         class="player-chip__name"
-        [routerLink]="['/player', player().user_game_name]"
+        [routerLink]="['/player', player().user_id]"
         [title]="'settlements.player.openProfile' | translate"
-        >{{ player().user_game_name }}</a
     >
+        {{ displayName() }}
+    </a>
 
     @if (removable()) {
         <button

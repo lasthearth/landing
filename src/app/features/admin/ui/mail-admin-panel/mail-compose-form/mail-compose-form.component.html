@@ -42,7 +42,8 @@
                     class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface-3 p-4"
                 >
                     <div class="flex flex-col min-w-0">
-                        <span class="text-lg font-bold text-ink truncate">{{ player.playerName }}</span>
+                        <span class="text-lg font-bold text-ink truncate">{{ player.displayName }}</span>
+                        <span class="text-sm text-ink-3 truncate">{{ player.nickname }}</span>
                         <span class="text-sm font-mono text-ink-3 truncate">{{ player.playerId }}</span>
                     </div>
                     <button
@@ -70,7 +71,12 @@
                                 (click)="selectPlayer(user)"
                                 class="flex flex-wrap items-center justify-between gap-3 rounded-lg p-3 text-left hover:bg-surface-4"
                             >
-                                <span class="text-lg font-semibold text-ink">{{ user.user_game_name }}</span>
+                                <span class="flex flex-col">
+                                    <span class="text-lg font-semibold text-ink">{{ user.displayName }}</span>
+                                    @if (user.user_rp_name) {
+                                        <span class="text-sm text-ink-3">{{ user.user_game_name }}</span>
+                                    }
+                                </span>
                                 <span class="text-sm font-mono text-ink-3">{{ user.user_id }}</span>
                             </button>
                         }

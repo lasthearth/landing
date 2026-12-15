@@ -61,7 +61,10 @@
                                     class="inline-flex items-center gap-1 text-base sm:text-lg font-bold text-lh-primary"
                                 >
                                     {{ purchase.pricePaid | amount }}
-                                    <img decoding="async" height="201" width="128"
+                                    <img
+                                        decoding="async"
+                                        height="201"
+                                        width="128"
                                         src="/splinter-of-spark.webp"
                                         [alt]="'profile.currency.shardAlt' | translate"
                                         class="h-5 w-5 object-contain"
@@ -69,7 +72,10 @@
                                 </span>
 
                                 <span
-                                    [class]="'inline-flex items-center gap-1.5 text-sm font-medium sm:min-w-28 ' + meta.textClass"
+                                    [class]="
+                                        'inline-flex items-center gap-1.5 text-sm font-medium sm:min-w-28 ' +
+                                        meta.textClass
+                                    "
                                 >
                                     <span [class]="'w-2 h-2 rounded-full ' + meta.dotClass"></span>
                                     {{ meta.label | translate }}
@@ -158,7 +164,7 @@
         <!-- Пьедестал: 2-е, 1-е, 3-е место; ступени разной высоты, «пол» — нижняя линия -->
         <div class="podium-row grid grid-cols-3 gap-2 sm:gap-4 items-end w-full max-w-4xl mx-auto mb-8">
             <app-leader-card
-                [playerName]="leaderBoard[1]?.name ?? ''"
+                [playerName]="leaderBoard[1]?.displayName ?? ''"
                 ratingPlace="2"
                 [type]="getTypeLabel()"
                 [count]="getCount(leaderBoard[1])"
@@ -169,7 +175,7 @@
                 [appRevealDelay]="0"
             />
             <app-leader-card
-                [playerName]="leaderBoard[0]?.name ?? ''"
+                [playerName]="leaderBoard[0]?.displayName ?? ''"
                 ratingPlace="1"
                 [count]="getCount(leaderBoard[0])"
                 [type]="getTypeLabel()"
@@ -180,7 +186,7 @@
                 [appRevealDelay]="45"
             />
             <app-leader-card
-                [playerName]="leaderBoard[2]?.name ?? ''"
+                [playerName]="leaderBoard[2]?.displayName ?? ''"
                 ratingPlace="3"
                 [count]="getCount(leaderBoard[2])"
                 [type]="getTypeLabel()"
@@ -210,13 +216,13 @@
                                 [userId]="item.user_id"
                                 [src]="getUserAvatar(item.user_id)"
                                 class="size-9 sm:size-10"
-                                [alt]="'profile.statistics.avatarAlt' | translate"
+                                [alt]="'profile.statistics.avatarAlt' | translate: { name: item.displayName }"
                             />
                             <a
                                 class="font-semibold text-parchment-3 text-lg sm:text-xl hover:underline underline-offset-4"
-                                [routerLink]="['/player', item.name]"
+                                [routerLink]="['/player', item.user_id]"
                             >
-                                {{ item.name }}
+                                {{ item.displayName }}
                             </a>
                         </div>
                         <div class="flex flex-col items-end">

@@ -16,7 +16,7 @@ import { TranslatePipe, AmountPipe } from '@core/i18n';
 })
 export class LeaderCardComponent {
     /**
-     * Ник игрока (ссылка на его страницу).
+     * Отображаемое имя игрока.
      */
     public playerName: InputSignal<string> = input.required<string>();
 
@@ -41,7 +41,7 @@ export class LeaderCardComponent {
     public userImage: InputSignal<string | undefined> = input<string | undefined>();
 
     /**
-     * Игрок — для его рамки.
+     * Идентификатор игрока — для рамки и ссылки на профиль.
      */
     public userId: InputSignal<string | undefined> = input<string | undefined>();
 

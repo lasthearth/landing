@@ -18,6 +18,12 @@ export interface PlayerListItem {
     nickname: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     * Карточка показывает его вместо ника.
+     */
+    rpName: string;
+
+    /**
      * Аватар.
      */
     avatarUrl: string;

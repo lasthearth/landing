@@ -17,7 +17,7 @@ import {
 } from 'rxjs';
 import { TuiIcon, TuiLoader } from '@taiga-ui/core';
 
-import { IPlayer, ISearchedUser, UserService } from '@entities/user';
+import { IPlayer, UserService } from '@entities/user';
 import { SettlementService } from '@entities/settlement';
 import { TranslatePipe } from '@core/i18n';
 import { LHInputComponent } from '@shared/ui/lh-input/lh-input.component';
@@ -25,6 +25,8 @@ import { ImageLoaderComponent } from '@shared/ui/image-loader';
 import { EmptyStateComponent } from '@shared/ui/empty-state';
 import { resolveAvatarUrl } from '@shared/lib/resolve-avatar-url';
 import { PlayerNicknameAdminComponent } from '../player-nickname-admin/player-nickname-admin.component';
+import { displayPlayerName } from '@entities/user';
+import { PlayerSearchResult } from '../../model/player-search-result.model';
 
 /**
  * Панель управления игроками в админке.
@@ -91,12 +93,17 @@ export class AdminPlayersPanelComponent {
      * Срабатывает при вводе от 2 символов с debounce 300 мс;
      * ошибку поиска панель не показывает — список остаётся пустым.
      */
-    protected readonly searchResults$: Observable<ISearchedUser[]> = this.searchControl.valueChanges.pipe(
+    protected readonly searchResults$: Observable<PlayerSearchResult[]> = this.searchControl.valueChanges.pipe(
         debounceTime(300),
         distinctUntilChanged(),
         filter((term): term is string => term.length >= 2),
         switchMap((term) => this.settlementService.searchUser$(term).pipe(catchError(() => of({ users: [] })))),
-        map((response) => response.users ?? [])
+        map((response) =>
+            response.users.map((user) => ({
+                ...user,
+                displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+            }))
+        )
     );
 
     /**
@@ -124,7 +131,7 @@ export class AdminPlayersPanelComponent {
      *
      * @param user Пользователь из выдачи поиска.
      */
-    protected selectPlayer(user: ISearchedUser): void {
+    protected selectPlayer(user: PlayerSearchResult): void {
         this.searchControl.setValue('');
         this.selectedId.set(user.user_id);
         this.player.set(null);

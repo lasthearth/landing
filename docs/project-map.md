@@ -36,10 +36,10 @@
 
 | Слой | Файлов | Внутри |
 |---|---|---|
-| src/app | 1133 | core, entities, features, layout, routes, shared |
+| src/app | 1150 | core, entities, features, layout, routes, shared |
 | core/ | 64 | config, guards, i18n, interceptors, services, types |
-| entities/ | 213 | discord, donate, event, hunger-games, kitdef, lfg, mail, media, news, notification, player-style, reaction, referral, rule-question, server-mod, settlement, settlement-tag, ticket, user, wiki |
-| features/ | 671 | about, admin, analytics, announcement, auth, diplomacy, events, faq, gallery, game-chat, home, hunger-games, key-points, landing, lfg, market, mods, new-content, news, not-found, notifications, onboarding, player, players, privacy-policy, profile, public-offer, reactions, referral, rules, settlements, start-game, support, verification, videos, welcome, wiki, world-map |
+| entities/ | 218 | discord, donate, event, hunger-games, kitdef, lfg, mail, media, news, notification, player-style, reaction, referral, rule-question, server-mod, settlement, settlement-tag, ticket, user, wiki |
+| features/ | 683 | about, admin, analytics, announcement, auth, diplomacy, events, faq, gallery, game-chat, home, hunger-games, key-points, landing, lfg, market, mods, new-content, news, not-found, notifications, onboarding, player, players, privacy-policy, profile, public-offer, reactions, referral, rules, settlements, start-game, support, verification, videos, welcome, wiki, world-map |
 | layout/ | 27 | background-scene, footer, header |
 | routes/ | 5 | enums |
 | shared/ | 148 | lib, styles, ui |
@@ -49,7 +49,7 @@
 | Слайс | Файлов | Сегменты | index.ts | Строк экспорта |
 |---|---|---|---|---|
 | features/about | 4 | ui | да | 1 |
-| features/admin | 83 | ui, model, lib, config | да | 2 |
+| features/admin | 86 | ui, model, lib, config | да | 2 |
 | features/analytics | 4 | ui | да | 1 |
 | features/announcement | 7 | ui, model, api | да | 3 |
 | features/auth | 4 | ui | да | 1 |
@@ -57,7 +57,7 @@
 | features/events | 21 | ui, model, api, lib | да | 3 |
 | features/faq | 3 | — | **нет** | — |
 | features/gallery | 10 | lib | да | 1 |
-| features/game-chat | 11 | ui, model, lib | да | 3 |
+| features/game-chat | 13 | ui, model, lib | да | 3 |
 | features/home | 4 | — | да | 1 |
 | features/hunger-games | 2 | api | да | 1 |
 | features/key-points | 42 | ui, model, lib, config | да | 1 |
@@ -70,26 +70,26 @@
 | features/not-found | 3 | — | **нет** | — |
 | features/notifications | 7 | ui, model, api | да | 2 |
 | features/onboarding | 8 | ui, model, api | да | 2 |
-| features/player | 23 | ui, model, api, lib, config | да | 6 |
+| features/player | 25 | ui, model, api, lib, config | да | 6 |
 | features/players | 7 | ui | да | 1 |
 | features/privacy-policy | 3 | — | **нет** | — |
-| features/profile | 50 | ui | да | 5 |
+| features/profile | 53 | ui | да | 5 |
 | features/public-offer | 3 | — | **нет** | — |
 | features/reactions | 6 | ui, api | да | 2 |
 | features/referral | 8 | — | да | 3 |
 | features/rules | 83 | ui, model, config | да | 1 |
 | features/settlements | 71 | — | **нет** | — |
 | features/start-game | 3 | — | **нет** | — |
-| features/support | 12 | ui, api, lib | да | 3 |
+| features/support | 13 | ui, api, lib | да | 3 |
 | features/verification | 4 | model, api | да | 4 |
 | features/videos | 15 | ui, model, api, lib, config | да | 1 |
 | features/welcome | 3 | — | **нет** | — |
-| features/wiki | 47 | ui, api, lib | да | 6 |
+| features/wiki | 48 | ui, api, lib | да | 6 |
 | features/world-map | 19 | ui, model, api, lib, config | да | 1 |
 | entities/discord | 3 | model, api | да | 2 |
-| entities/donate | 13 | model, api | да | 12 |
+| entities/donate | 14 | model, api | да | 12 |
 | entities/event | 5 | model, api, lib | да | 4 |
-| entities/hunger-games | 7 | model, api | да | 6 |
+| entities/hunger-games | 8 | model, api | да | 6 |
 | entities/kitdef | 5 | model, api | да | 4 |
 | entities/lfg | 5 | model, api | да | 3 |
 | entities/mail | 10 | model, api, lib, config | да | 7 |
@@ -104,8 +104,8 @@
 | entities/settlement | 49 | ui, model, api, lib, config | да | 44 |
 | entities/settlement-tag | 13 | ui, model, api, lib | да | 10 |
 | entities/ticket | 12 | ui, model, api | да | 7 |
-| entities/user | 32 | ui, model, api, lib, config | да | 23 |
-| entities/wiki | 6 | model, api, lib | да | 6 |
+| entities/user | 33 | ui, model, api, lib, config | да | 24 |
+| entities/wiki | 8 | model, api, lib | да | 7 |
 
 ## 4. Роуты
 
@@ -145,7 +145,7 @@
 | `/lfg` | `LfgPageComponent` | — | lfg, settlements | да | lfg |
 | `/join/:code` | `—` | — | settlements | — | join |
 | `/players` | `PlayersPageComponent` | — | players | да | players |
-| `/player/:nick` | `—` | — | player, settlements | — | player |
+| `/player/:userId` | `—` | — | player, settlements | — | player |
 | `/settlements/:id` | `—` | — | settlements | — | settlements |
 | `/news` | `NewsListPageComponent` | — | news | да | news |
 | `/news/:id` | `NewsPageComponent` | — | — | — | news |
@@ -157,11 +157,11 @@
 | Словарь | KB | Грузится на |
 |---|---|---|
 | about | 11.8 | /about |
-| admin | 51.5 | /profile/admin |
+| admin | 51.7 | /profile/admin |
 | analytics | 0.9 | — |
-| common | 1.0 | — |
+| common | 1.1 | — |
 | diplomacy | 1.7 | /diplomacy |
-| events | 7.8 | /profile, /events |
+| events | 8.0 | /profile, /events |
 | faq | 2.3 | /faq |
 | footer | 2.9 | — |
 | gallery | 2.6 | /gallery |
@@ -169,21 +169,21 @@
 | home | 8.8 | / |
 | key-points | 83.4 | /key-points |
 | legal | 68.7 | /privacy-policy, /public-offer |
-| lfg | 15.4 | /lfg |
+| lfg | 15.7 | /lfg |
 | mail | 10.5 | /profile/admin |
 | market | 15.6 | /profile, /market |
 | mods | 10.9 | /profile/admin, /mods |
 | news | 10.7 | /news |
 | pagination | 0.7 | — |
-| player | 21.9 | /profile, /player/:nick |
+| player | 22.0 | /profile, /player/:userId |
 | players | 3.3 | /players |
-| profile | 23.3 | /profile |
+| profile | 23.7 | /profile |
 | referral | 3.9 | /, /profile/referral |
-| rules | 262.5 | /rules |
-| settlements | 55.6 | /profile, /about, /settlements, /events, /lfg, /join/:code, /player/:nick, /settlements/:id |
+| rules | 263.9 | /rules |
+| settlements | 55.6 | /profile, /about, /settlements, /events, /lfg, /join/:code, /player/:userId, /settlements/:id |
 | shared | 27.9 | — |
 | tickets | 13.6 | /profile/support, /profile/support/:id, /profile/admin |
-| videos | 2.0 | /videos |
+| videos | 2.1 | /videos |
 | wiki | 63.7 | wiki/edit/:id, /wiki, /wiki/razdel/:section, /wiki/:slug, /profile/wiki, /profile/admin |
 | world-map | 7.0 | /map |
 

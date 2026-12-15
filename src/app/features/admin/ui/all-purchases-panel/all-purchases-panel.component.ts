@@ -8,6 +8,7 @@ import { I18nService } from '@core/i18n';
 import { TranslatePipe, AmountPipe } from '@core/i18n';
 import { EmptyStateComponent } from '@shared/ui/empty-state';
 import { ErrorStateComponent } from '@shared/ui/error-state';
+import { adminPlayerName } from '../../lib/admin-player-name.function';
 
 /**
  * Размер страницы истории покупок.
@@ -268,7 +269,12 @@ export class AllPurchasesPanelComponent implements OnInit {
             .subscribe((players) => {
                 this.adminNames.update((names) => ({
                     ...names,
-                    ...Object.fromEntries(players.map((p) => [p.user_id, p.user_game_name])),
+                    ...Object.fromEntries(
+                        players.map((p) => [
+                            p.user_id,
+                            adminPlayerName(p.user_rp_name, p.user_game_name),
+                        ])
+                    ),
                 }));
             });
     }

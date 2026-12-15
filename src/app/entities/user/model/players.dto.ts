@@ -24,6 +24,11 @@ export interface PlayerListItemDto {
     user_game_name?: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    user_rp_name?: string | null;
+
+    /**
      * Ссылки на аватар в разных разрешениях.
      */
     avatar?: { original?: string; x96?: string; x48?: string } | null;

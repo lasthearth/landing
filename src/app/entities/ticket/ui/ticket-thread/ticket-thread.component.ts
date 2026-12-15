@@ -27,7 +27,7 @@ export class TicketThreadComponent {
     /**
      * Участники по id; неизвестный показывается заглушкой.
      */
-    public readonly people = input<Record<string, TicketPerson>>({});
+    public readonly people = input<Record<string, TicketPerson | undefined>>({});
 
     /**
      * Чья это лента: игрок не видит имён администраторов, только «Администрация».

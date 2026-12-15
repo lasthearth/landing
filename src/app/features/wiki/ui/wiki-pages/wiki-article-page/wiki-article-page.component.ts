@@ -140,7 +140,7 @@ export class WikiArticlePageComponent {
                   // «См. также» и ссылки [[адрес]] подписываем названием статьи из хранилища.
                   resolveArticle: (slug) => this.store.bySlug(slug)?.title ?? null,
                   // Ссылка [[player:id]] показывает текущий ник: id не меняется при смене ника.
-                  resolvePlayer: (id) => this.authorNames.name(id),
+                  resolvePlayer: (id) => this.authorNames.player(id),
               })
             : null;
     });

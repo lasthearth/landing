@@ -16,6 +16,11 @@ export interface ISearchedUser {
     user_game_name: string;
 
     /**
+     * Имя персонажа, заданное в игре; пусто — игрок его ещё не задал.
+     */
+    user_rp_name?: string;
+
+    /**
      * Аватар: объект с несколькими размерами либо строка-URL.
      */
     avatar?: unknown;

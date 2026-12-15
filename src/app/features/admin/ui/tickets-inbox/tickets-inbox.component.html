@@ -115,9 +115,12 @@
                     <div class="inbox__head-row inbox__head-row--meta">
                         <span class="inbox__facts">
                             @if (authorName()) {
-                                <a class="inbox__author" [routerLink]="['/player', authorName()]" target="_blank">
+                                <a class="inbox__author" [routerLink]="['/player', ticket.authorId]" target="_blank">
                                     {{ authorName() }}
                                 </a>
+                                @if (authorNickname() && authorNickname() !== authorName()) {
+                                    <span>{{ authorNickname() }}</span>
+                                }
                             } @else {
                                 <span>…</span>
                             }

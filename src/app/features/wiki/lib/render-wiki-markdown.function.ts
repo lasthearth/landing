@@ -1,6 +1,6 @@
 import { escapeHtml } from '@shared/lib/news-markdown/escape-html.function';
 import { renderInlineMarkdown, sanitizeUrl } from '@shared/lib/news-markdown';
-import { WikiHeading, WikiImage, WikiRender, WikiRenderNote } from '@entities/wiki';
+import { WikiHeading, WikiImage, WikiPlayer, WikiRender, WikiRenderNote } from '@entities/wiki';
 import { slugify } from './slugify.function';
 
 /**
@@ -27,9 +27,11 @@ export interface WikiRenderOptions {
      */
     readonly resolveArticle?: (slug: string) => string | null;
     /**
-     * Текущий ник по id игрока; null — ещё не известен.
+     * Игрок по id из разметки: имя для показа и `user_id` для ссылки.
+     * `null` — ещё не известен. Голый ник строкой ссылку и подпись не даёт:
+     * `/player/<ник>` не работает, а чужой ник на сайте не показываем.
      */
-    readonly resolvePlayer?: (id: string) => string | null;
+    readonly resolvePlayer?: (id: string) => WikiPlayer | string | null;
     readonly labels?: Partial<WikiRenderLabels>;
 }
 
@@ -110,7 +112,7 @@ interface Ctx {
     readonly lines: readonly string[];
     readonly labels: WikiRenderLabels;
     readonly resolve: ((slug: string) => string | null) | null;
-    readonly resolvePlayer: ((id: string) => string | null) | null;
+    readonly resolvePlayer: ((id: string) => WikiPlayer | string | null) | null;
     readonly headings: WikiHeading[];
     readonly images: WikiImage[];
     readonly articleLinks: { slug: string; line: number }[];
@@ -351,7 +353,7 @@ function renderBlocks(ctx: Ctx, from: number, to: number, top: boolean): string 
         const heading = RE.heading.exec(line);
 
         if (heading) {
-            const level = Math.max(2, heading[1].length) as WikiHeading['level'];
+            const level = headingLevel(heading[1].length);
             const text = heading[2];
             const id = uniqueId(ctx, slugify(plainText(text)) || 'section');
 
@@ -861,11 +863,15 @@ function renderWikiLink(ctx: Ctx, inner: string, line: number): string | null {
             ctx.playerIds.push(id);
         }
 
-        const nick = ctx.resolvePlayer?.(id) ?? null;
-        const text = label ? renderInlineMarkdown(label) : escapeHtml(nick ?? ctx.labels.player);
+        const resolved = ctx.resolvePlayer?.(id) ?? null;
+        // Известен только ник — ссылки и подписи нет: адрес `/player/<ник>`
+        // не работает, а чужой ник на сайте не показываем.
+        const name = typeof resolved === 'string' ? null : resolved?.name;
+        const profileId = typeof resolved === 'string' ? null : resolved?.userId;
+        const text = label ? renderInlineMarkdown(label) : escapeHtml(name ?? ctx.labels.player);
 
-        return nick
-            ? `<a class="wiki-link wiki-link--player" href="/player/${encodeURIComponent(nick)}">${text}</a>`
+        return profileId
+            ? `<a class="wiki-link wiki-link--player" href="/player/${encodeURIComponent(profileId)}">${text}</a>`
             : `<span class="wiki-link--player">${text}</span>`;
     }
 
@@ -926,6 +932,19 @@ function renderFootnotes(ctx: Ctx): string {
     });
 
     return `<section class="wiki-footnotes"><div class="wiki-footnotes__title">${escapeHtml(ctx.labels.footnotes)}</div><ol>${items.join('')}</ol></section>`;
+}
+
+/**
+ * Уровень заголовка по числу «#»: разметка допускает h2–h5.
+ *
+ * @param marks Сколько «#» стоит перед текстом.
+ */
+function headingLevel(marks: number): WikiHeading['level'] {
+    if (marks >= 5) {
+        return 5;
+    }
+
+    return marks === 4 ? 4 : marks === 3 ? 3 : 2;
 }
 
 /**

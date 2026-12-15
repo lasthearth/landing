@@ -10,6 +10,7 @@ export const PLAYER_I18N = {
             online: 'Сейчас в игре',
             offline: 'Не в игре',
             lastOnline: 'Был в игре',
+            nickname: 'Ник',
             noSettlement: 'Без надела',
             settlementRole: {
                 leader: 'Глава',
@@ -208,6 +209,7 @@ export const PLAYER_I18N = {
             online: 'In game now',
             offline: 'Not in game',
             lastOnline: 'Last seen',
+            nickname: 'Nickname',
             noSettlement: 'No settlement',
             settlementRole: {
                 leader: 'Leader of',

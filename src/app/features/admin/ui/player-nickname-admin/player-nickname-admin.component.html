@@ -3,6 +3,10 @@
 
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-base">
         <div class="flex flex-col">
+            <dt class="text-lh-primary/60">{{ 'admin.common.rpName' | translate }}</dt>
+            <dd class="text-lh-primary font-semibold">{{ player().user_rp_name || '—' }}</dd>
+        </div>
+        <div class="flex flex-col">
             <dt class="text-lh-primary/60">{{ 'admin.nickname.current' | translate }}</dt>
             <dd class="text-lh-primary font-semibold">{{ player().user_game_name }}</dd>
         </div>

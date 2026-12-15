@@ -3,6 +3,7 @@ import { IAbilityItem } from './ability-item.interface';
 import { IPurchaseDto, IPurchase } from './purchase.interface';
 import { ITransactionDto, ITransaction } from './transaction.interface';
 import { IBalanceResponseDto, IBalanceResponse } from './balance-response.interface';
+import { displayPlayerName } from '@entities/user';
 
 /**
  * Преобразует строковую дату в объект Date.
@@ -146,7 +147,8 @@ export function mapDtoToPurchase(dto: IPurchaseDto): IPurchase {
     return {
         id: dto.id,
         playerId: dto.player_id,
-        playerName: dto.player_name ?? '',
+        playerName: displayPlayerName(dto.user_rp_name, dto.player_name),
+        playerNickname: dto.player_name ?? '',
         itemId: dto.item_id ?? '',
         itemName: dto.item_name ?? '',
         pricePaid: dto.price_paid ?? '',

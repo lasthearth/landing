@@ -29,7 +29,8 @@
                             role="button"
                             tabindex="0"
                             [attr.aria-label]="
-                                'player.style.viewBanner' | translate: { name: ('player.style.banners.' + b.key | translate) }
+                                'player.style.viewBanner'
+                                    | translate: { name: ('player.style.banners.' + b.key | translate) }
                             "
                             (click)="openBanner()"
                             (keydown.enter)="openBanner()"
@@ -41,13 +42,19 @@
                             appReveal
                             class="player-hero__avatar lh-reveal--scale"
                             [src]="p.avatarUrl"
-                            [alt]="p.nickname"
+                            [alt]="displayName()"
                             [frame]="style()?.frameId ?? 'none'"
                             [effect]="style()?.frameEffect ?? 'none'"
                         />
 
                         <div class="player-hero__info">
-                            <h1 appReveal class="player-hero__name lh-display">{{ p.nickname }}</h1>
+                            <h1 appReveal class="player-hero__name lh-display">{{ displayName() }}</h1>
+                            @if (isOwner()) {
+                                <p class="m-0 text-sm text-ink-3">
+                                    <span class="font-semibold">{{ "player.nickname" | translate }}:</span>
+                                    {{ p.nickname }}
+                                </p>
+                            }
                             @if (title(); as t) {
                                 <p
                                     class="player-hero__title"
@@ -92,8 +99,8 @@
 
                     <app-share-button
                         class="player-hero__share"
-                        [url]="'/player/' + p.nickname"
-                        [title]="p.nickname"
+                        [url]="'/player/' + p.userId"
+                        [title]="displayName()"
                         [iconOnly]="true"
                     />
                 </header>

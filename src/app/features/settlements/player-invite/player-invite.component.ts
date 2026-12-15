@@ -3,7 +3,7 @@ import { TuiDialogContext } from '@taiga-ui/core';
 import { POLYMORPHEUS_CONTEXT } from '@taiga-ui/polymorpheus';
 import { SettlementService } from '@entities/settlement';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 
 import { LHInputComponent } from '@shared/ui/lh-input/lh-input.component';
@@ -11,7 +11,7 @@ import { PlayerAvatarComponent } from '@entities/player-style';
 import { EmptyStateComponent } from '@shared/ui/empty-state';
 import { resolveAvatarUrl } from '@shared/lib/resolve-avatar-url';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { UserService } from '@entities/user';
+import { displayPlayerName, ISearchedUser, UserService } from '@entities/user';
 import { I18nService, TranslatePipe } from '@core/i18n';
 import { RequestStatusService } from '@core/services/request-status.service';
 
@@ -57,7 +57,14 @@ export class PlayerInviteComponent {
             if (term === '') {
                 return of({ users: [] });
             } else {
-                return this.settlementService.searchUser$(term);
+                return this.settlementService.searchUser$(term).pipe(
+                    map((response) => ({
+                        users: response.users.map((user: ISearchedUser) => ({
+                            ...user,
+                            displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+                        })),
+                    }))
+                );
             }
         })
     );

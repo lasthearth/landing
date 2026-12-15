@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { TicketPerson } from '@entities/ticket';
-import { UserService } from '@entities/user';
+import { displayPlayerName, UserService } from '@entities/user';
 import { resolveAvatarUrl } from '@shared/lib/resolve-avatar-url';
 import { catchError, of } from 'rxjs';
 
@@ -19,7 +19,7 @@ export class TicketPeopleService {
     /**
      * Известные участники по id.
      */
-    public readonly people = signal<Record<string, TicketPerson>>({});
+    public readonly people = signal<Record<string, TicketPerson | undefined>>({});
 
     /**
      * id, за которыми уже ходили (в том числе безуспешно), чтобы не спрашивать повторно.
@@ -49,7 +49,8 @@ export class TicketPeopleService {
                     const next = { ...known };
                     for (const player of players) {
                         next[player.user_id] = {
-                            name: player.user_game_name,
+                            name: displayPlayerName(player.user_rp_name, player.user_game_name),
+                            nickname: player.user_game_name,
                             avatar: resolveAvatarUrl(player.avatar?.x96 || player.avatar),
                         };
                     }

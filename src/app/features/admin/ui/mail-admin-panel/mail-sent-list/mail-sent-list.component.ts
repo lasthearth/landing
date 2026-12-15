@@ -10,6 +10,7 @@ import { EmptyStateComponent } from '@shared/ui/empty-state';
 import { ErrorStateComponent } from '@shared/ui/error-state';
 import { RelativeTimeComponent } from '@shared/ui/relative-time';
 import { MailRow } from '../../../model/mail-row.model';
+import { adminPlayerName } from '../../../lib/admin-player-name.function';
 
 /**
  * Подписи состояний письма.
@@ -241,7 +242,12 @@ export class MailSentListComponent implements OnInit {
             .subscribe((players) => {
                 this.names.update((names) => ({
                     ...names,
-                    ...Object.fromEntries(players.map((player) => [player.user_id, player.user_game_name])),
+                    ...Object.fromEntries(
+                        players.map((player) => [
+                            player.user_id,
+                            adminPlayerName(player.user_rp_name, player.user_game_name),
+                        ])
+                    ),
                 }));
             });
     }

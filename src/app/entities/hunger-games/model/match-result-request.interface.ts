@@ -35,9 +35,19 @@ export interface IMatchPlayer {
     playerId: string;
 
     /**
-     * Игровое имя игрока.
+     * Игровое имя для API.
      */
     playerName: string;
+
+    /**
+     * Имя персонажа для показа.
+     */
+    displayName: string;
+
+    /**
+     * Игровой ник для административных подписей.
+     */
+    nickname: string;
 
     /**
      * Занятое место.
@@ -61,4 +71,3 @@ export interface IMatchResultRequestDto {
      */
     players: IMatchPlayerDto[];
 }
-

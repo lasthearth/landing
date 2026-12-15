@@ -1,5 +1,5 @@
 <!--
-    Колонка пьедестала: игрок (аватар в кольце цвета медали, ник, результат) стоит
+    Колонка пьедестала: игрок (аватар в кольце цвета медали, имя, результат) стоит
     на ступени с номером места. Ступени разной высоты — 1-я выше всех — поэтому
     тройка читается как пьедестал, а не как три пустые карточки.
 -->
@@ -10,10 +10,10 @@
                 class="podium__avatar"
                 [userId]="userId()"
                 [src]="userImage() || '/default-avatar.webp'"
-                [alt]="'profile.statistics.avatarAlt' | translate"
+                [alt]="'profile.statistics.avatarAlt' | translate: { name: playerName() }"
             />
         </div>
-        <a class="podium__name" [routerLink]="['/player', playerName()]" [title]="playerName()">{{ playerName() }}</a>
+        <a class="podium__name" [routerLink]="['/player', userId()]" [title]="playerName()">{{ playerName() }}</a>
         <p class="podium__result">
             <span class="podium__value">{{ count() | amount }}</span>
             <span class="podium__label">{{ type() }}</span>

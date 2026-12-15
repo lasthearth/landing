@@ -6,7 +6,7 @@ import { TuiIcon } from '@taiga-ui/core';
 import { NewsCardComponent } from '@app/features/news/ui/news-card/news-card.component';
 import { NewsSkeletonComponent } from '@app/features/news/ui/news-skeleton/news-skeleton.component';
 import { NewsApiService, mapDtoToNews } from '@entities/news';
-import { UserService, Role } from '@entities/user';
+import { displayPlayerName, UserService, Role } from '@entities/user';
 import { ImageLoaderComponent } from '@shared/ui/image-loader';
 import { I18nService, TranslatePipe } from '@core/i18n';
 import { environment } from '@core/config/environments/environment';
@@ -347,7 +347,10 @@ export class HomeComponent {
                     return this.userService.getPlayersBatch$(authorIds).pipe(
                         map((players) => {
                             const playerMap = new Map(
-                                players.map((player) => [player.user_id, player.user_game_name])
+                                players.map((player) => [
+                                    player.user_id,
+                                    displayPlayerName(player.user_rp_name, player.user_game_name),
+                                ])
                             );
 
                             return news.map((item) => ({

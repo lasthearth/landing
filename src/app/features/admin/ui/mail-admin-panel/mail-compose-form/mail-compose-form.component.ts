@@ -14,7 +14,7 @@ import { PolymorpheusComponent } from '@taiga-ui/polymorpheus';
 import { TuiDialogService, TuiIcon, TuiLoader } from '@taiga-ui/core';
 
 import { SettlementService } from '@entities/settlement';
-import { ISearchedUser, UserService } from '@entities/user';
+import { displayPlayerName, UserService } from '@entities/user';
 import {
     buildComposeMailRequest,
     ComposeMailDraft,
@@ -29,6 +29,8 @@ import { ISelectedPlayer } from '../../../model/selected-player.model';
 import { IConfirmMailSendData } from '../../../model/confirm-mail-send-data.model';
 import { describeComposeMailError } from '../../../lib/mail-compose-error.function';
 import { ConfirmMailSendComponent } from '../confirm-mail-send/confirm-mail-send.component';
+import { adminPlayerName } from '../../../lib/admin-player-name.function';
+import { PlayerSearchResult } from '../../../model/player-search-result.model';
 
 /**
  * Сколько символов ника нужно, чтобы поиск игрока пошёл в сеть.
@@ -66,7 +68,7 @@ const AMOUNT_PATTERN = /^[1-9]\d{0,9}$/;
 /**
  * Пустая выдача поиска: начальное значение сигнала результатов.
  */
-const NO_USERS: ISearchedUser[] = [];
+const NO_USERS: PlayerSearchResult[] = [];
 
 /**
  * Значения поля «Тип» позиции.
@@ -270,6 +272,14 @@ export class MailComposeFormComponent {
                           .searchUser$(term)
                           .pipe(catchError(() => of({ users: NO_USERS })))
                           .pipe(map((response) => response.users))
+                          .pipe(
+                              map((users) =>
+                                  users.map((user) => ({
+                                      ...user,
+                                      displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+                                  }))
+                              )
+                          )
             )
         ),
         { initialValue: NO_USERS }
@@ -295,11 +305,16 @@ export class MailComposeFormComponent {
     /**
      * Текст адресата для шага подтверждения и для состояния «выбрано».
      */
-    protected readonly recipientText = computed(() =>
-        this.broadcast()
-            ? this.i18n.translate('mail.compose.confirmBroadcast')
-            : (this.selectedPlayer()?.playerName ?? this.i18n.translate('mail.compose.recipientEmpty'))
-    );
+    protected readonly recipientText = computed(() => {
+        if (this.broadcast()) {
+            return this.i18n.translate('mail.compose.confirmBroadcast');
+        }
+
+        const player = this.selectedPlayer();
+        return player
+            ? adminPlayerName(player.displayName, player.nickname)
+            : this.i18n.translate('mail.compose.recipientEmpty');
+    });
 
     public constructor() {
         // Правка любого поля делает письмо другим: старый ключ идемпотентности
@@ -314,8 +329,13 @@ export class MailComposeFormComponent {
      *
      * @param user Пользователь из выдачи `GET /users/search`.
      */
-    protected selectPlayer(user: ISearchedUser): void {
-        this.selectedPlayer.set({ playerId: user.user_id, playerName: user.user_game_name });
+    protected selectPlayer(user: PlayerSearchResult): void {
+        this.selectedPlayer.set({
+            playerId: user.user_id,
+            playerName: user.user_game_name,
+            displayName: displayPlayerName(user.user_rp_name, user.user_game_name),
+            nickname: user.user_game_name,
+        });
         this.searchControl.setValue('', { emitEvent: false });
         this.recipientMissing.set(false);
     }

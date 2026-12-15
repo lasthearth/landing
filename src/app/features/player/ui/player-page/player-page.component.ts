@@ -15,7 +15,7 @@ import { I18nService, TranslatePipe, AmountPipe } from '@core/i18n';
 import { SeoService } from '@core/services/seo.service';
 import { ServerResponseService } from '@core/services/server-response.service';
 import { SettlementDisplayNamePipe } from '@entities/settlement';
-import { Role, UserService } from '@entities/user';
+import { displayPlayerName, Role, UserService } from '@entities/user';
 import { RelativeTimeComponent } from '@shared/ui/relative-time';
 import { ShareButtonComponent } from '@shared/ui/share-button/share-button.component';
 import { TuiDialogContext, TuiIcon } from '@taiga-ui/core';
@@ -49,20 +49,23 @@ const PLAYER_JSON_LD = 'player-profile';
  */
 type PlayerPageState =
     | { status: 'loading' }
-    | { status: 'not-found'; nickname: string }
+    | { status: 'not-found'; userId: string }
     | { status: 'ready'; profile: PlayerProfile };
 
 /**
- * Публичная страница игрока `/player/:nick`: аватар, статус, надел,
+ * Публичная страница игрока `/player/:userId`: аватар, статус, надел,
  * статистика с местами в рейтинге, «Голодные игры» и значки.
  *
  * Данные — открытые (таблица лидеров, наделы), поэтому страница видна и гостям.
+ * Параметр — только `user_id`. Ник в адресе не разрешается в профиль: иначе
+ * по известному игровому нику можно было бы найти страницу персонажа.
  */
 @Component({
     selector: 'app-player-page',
     templateUrl: './player-page.component.html',
     styleUrl: './player-page.component.less',
-    imports: [AmountPipe,
+    imports: [
+        AmountPipe,
         RouterLink,
         TuiIcon,
         TranslatePipe,
@@ -97,16 +100,16 @@ export class PlayerPageComponent {
      */
     protected readonly state = toSignal(
         inject(ActivatedRoute).paramMap.pipe(
-            map((params) => decodeURIComponent(params.get('nick') ?? '')),
+            map((params) => decodeURIComponent(params.get('userId') ?? '')),
             // Профиль собирается из открытых данных и не зависит от браузера:
             // грузим его и при серверном рендере, чтобы робот увидел статистику.
-            switchMap((nickname) =>
-                this.profiles.load(nickname).pipe(
+            switchMap((userId) =>
+                this.profiles.load(userId).pipe(
                     map(
                         (profile): PlayerPageState =>
-                            profile ? { status: 'ready', profile } : { status: 'not-found', nickname }
+                            profile ? { status: 'ready', profile } : { status: 'not-found', userId }
                     ),
-                    catchError(() => of<PlayerPageState>({ status: 'not-found', nickname })),
+                    catchError(() => of<PlayerPageState>({ status: 'not-found', userId })),
                     startWith<PlayerPageState>({ status: 'loading' })
                 )
             )
@@ -120,6 +123,15 @@ export class PlayerPageComponent {
     protected readonly profile = computed(() => {
         const state = this.state();
         return state.status === 'ready' ? state.profile : null;
+    });
+
+    /**
+     * Имя персонажа, а если оно не задано — игровой ник.
+     */
+    protected readonly displayName = computed(() => {
+        const profile = this.profile();
+
+        return profile ? displayPlayerName(profile.rpName, profile.nickname) : '';
     });
 
     /**
@@ -225,19 +237,20 @@ export class PlayerPageComponent {
             });
         } else if (state.status === 'ready') {
             const { profile } = state;
-            const url = `${SITE_URL}/player/${encodeURIComponent(profile.nickname)}`;
+            const name = displayPlayerName(profile.rpName, profile.nickname);
+            const url = `${SITE_URL}/player/${encodeURIComponent(profile.userId)}`;
             const about = profile.about.replace(/\s+/g, ' ').trim();
             const description = about
                 ? about.length > 160
                     ? `${about.slice(0, 157)}…`
                     : about
                 : this.i18n.translate('player.seoDescription', {
-                      name: profile.nickname,
+                      name,
                       hours: Math.round(profile.hours),
                   });
 
             this.seo.setSeoTags({
-                title: this.i18n.translate('player.seoTitle', { name: profile.nickname }),
+                title: this.i18n.translate('player.seoTitle', { name }),
                 description,
                 // Пустые профили не засоряют индекс: в поиск идут те, кто
                 // написал «О себе» или наиграл не меньше 10 часов. Тот же порог —
@@ -245,7 +258,7 @@ export class PlayerPageComponent {
                 robots: about || profile.hours >= INDEXABLE_HOURS ? undefined : 'noindex, follow',
                 url,
                 image: profile.avatarUrl.startsWith('http') ? profile.avatarUrl : undefined,
-                imageAlt: profile.nickname,
+                imageAlt: name,
             });
 
             this.seo.setJsonLd(PLAYER_JSON_LD, {
@@ -254,7 +267,7 @@ export class PlayerPageComponent {
                 url,
                 mainEntity: {
                     '@type': 'Person',
-                    name: profile.nickname,
+                    name,
                     ...(about ? { description: about } : {}),
                     ...(profile.avatarUrl.startsWith('http') ? { image: profile.avatarUrl } : {}),
                 },

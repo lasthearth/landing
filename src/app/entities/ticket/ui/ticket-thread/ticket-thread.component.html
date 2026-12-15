@@ -28,6 +28,11 @@
                             {{ "tickets.thread.staff" | translate }}
                         } @else {
                             {{ who?.name || ("tickets.thread.unknown" | translate) }}
+                            @if (viewer() === "staff" && who; as staffWho) {
+                                @if (staffWho.nickname && staffWho.nickname !== staffWho.name) {
+                                    <span class="thread__badge">{{ staffWho.nickname }}</span>
+                                }
+                            }
                         }
                     </b>
                     @if (message.internal) {

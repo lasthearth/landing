@@ -1,7 +1,7 @@
 import { RelativeTimeComponent } from '@shared/ui/relative-time';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { HungerGamesCardComponent } from '../ui/hunger-games-card/hunger-games-card.component';
-import { BehaviorSubject, catchError, defaultIfEmpty, Observable, of, switchMap, tap } from 'rxjs';
+import { BehaviorSubject, catchError, defaultIfEmpty, map, Observable, of, switchMap, tap } from 'rxjs';
 import { LeaderBoardType } from '@entities/user';
 import { ILeaderBoard } from '@entities/user';
 import { ServerInformationService } from '@core/services/server-information.service';
@@ -18,6 +18,8 @@ import { PageHeaderComponent } from '@shared/ui/page-header';
 import { RouterLink } from '@angular/router';
 import { PlayerAvatarComponent } from '@entities/player-style';
 import { RevealDirective } from '@shared/lib/directives';
+import { LeaderBoardEntry } from './leader-board-entry';
+import { mapLeaderBoardEntry } from './map-leader-board-entry.function';
 
 export type TypeLabel = string;
 
@@ -26,7 +28,9 @@ export type TypeLabel = string;
  */
 @Component({
     selector: 'app-statistics',
-    imports: [AmountPipe, HungerGamesCardComponent,
+    imports: [
+        AmountPipe,
+        HungerGamesCardComponent,
         RouterLink,
         PageHeaderComponent,
         AsyncPipe,
@@ -128,14 +132,15 @@ export class StatisticsComponent {
      * деградирует к пустой таблице.
      */
     protected readonly leaderBoard$: Observable<{
-        entries: Array<ILeaderBoard>;
+        entries: Array<LeaderBoardEntry>;
     }> = this.filterSubject$.pipe(
         switchMap((filter) =>
             this.serverInfoService.getLeaderBoard(filter).pipe(
+                map((data) => ({
+                    entries: data.entries.map((entry) => mapLeaderBoardEntry(entry)),
+                })),
                 tap((data) => {
-                    if (data?.entries) {
-                        this.loadUserAvatars(data.entries);
-                    }
+                    this.loadUserAvatars(data.entries);
                 }),
                 catchError(() => of({ entries: [] }))
             )
@@ -278,9 +283,7 @@ export class StatisticsComponent {
         }
 
         const cache = this.avatarsCache();
-        const uniqueUserIds = [
-            ...new Set(entries.map((entry) => entry.user_id).filter((id) => id && !cache.has(id))),
-        ];
+        const uniqueUserIds = [...new Set(entries.map((entry) => entry.user_id).filter((id) => id && !cache.has(id)))];
 
         if (uniqueUserIds.length === 0) {
             return;
