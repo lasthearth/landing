@@ -912,7 +912,7 @@ export const RULES_I18N = {
                             '• При объявлении набега свободным наделом, максимальное время длительности набега не более 4-х часов.',
                         freeRestrictions: '<b>Лишения:</b>',
                         p3_5_5_3_5:
-                            '• При объявлении набега на свободный надел, минимальное время с момента объявления до начала боевых действий должно быть не менее и не более 10 минут [допускается минимальная погрешность].',
+                            '• При объявлении набега на свободный надел, минимальное время с момента объявления до начала боевых действий должно быть не менее и не более 10 минут [допускается минимальная погрешность]. Исключение — усадьба: набег на нее объявляется за 20 минут согласно п. 6.1.2.',
                         p3_5_5_3_6:
                             '• Игрока свободного надела имеют право убить и собрать его труп на его же территории при любых обстоятельствах, в том числе при воровстве и разбое.',
                         p3_5_5_3_7:
@@ -1203,6 +1203,8 @@ export const RULES_I18N = {
                             '<b>•</b> Плетеного и деревянного забора; каменного забора не превышающего высоту 1 блока.',
                         p6_1_28_3:
                             '<b>•</b> Оборонительных стен, включая укрепления в горе, — только снарядами онагра. Ломать их вручную или инструментами запрещено.',
+                        p6_1_28_4: '<b>•</b> Монументов.',
+                        p6_1_28_5: '<b>•</b> Сундуков, ящиков, сосудов, бочек, корзинок.',
                         p6_1_28_6: '<b>•</b> Установленных защитниками баррикад и насыпей в виде песка и гравия.',
                         p6_1_29: {
                             t0: '<b>6.1.29</b> Запрещается грабить лут, который представляет из себя элементы промышленности, например: генераторы, аккумуляторы, моторы, ветряки, наковальни и прочее, если они поставлены, а не находятся внутри сосудов/сундуков/ящиков и т.п. Такой лут можно получить только во время ведения ',
@@ -1232,14 +1234,14 @@ export const RULES_I18N = {
                         p6_2_3_5:
                             '• Преимуществами войны является то, что после победы, проигравший обязан принять все те условия, что были выдвинуты победителем, вплоть до полного сноса всех его построек и т.п. Однако стоит помнить, что совершать действия после победы, которые не были включены в условия и требования - недопустимо.',
                         p6_2_3_6: {
-                            t0: '• Победителем в войне считается тот, кто полностью сломал ',
-                            l1: 'монумент',
-                            t2: ' противника, либо смог официально его принудить признать поражение. После принятия противником поражения военные действия должны быть незамедлительно прекращены.',
+                            t0: '• Победителем в войне считается тот, кто полностью сломал все ',
+                            l1: 'монументы',
+                            t2: ' противника и захватил все его ключевые точки “форт” согласно п. 6.2.6, либо смог официально его принудить признать поражение. После принятия противником поражения военные действия должны быть незамедлительно прекращены.',
                         },
                         p6_2_4: '<b>6.2.4</b> Ведение военных действий обязано происходить в следующие временные промежутки: <b>по будням с 16:00 МСК до 21:00 МСК, по выходным с 11:00 МСК по 23:30 МСК</b>.',
                         p6_2_5: '<b>6.2.5</b> Для ведения военных действий после объявления достаточно наличие 1-го жителя надела.',
                         p6_2_6: {
-                            t0: '<b>6.2.6</b> Для победы в войне над конкретным наделом, необходимо уничтожить все монументы и захватить все ',
+                            t0: '<b>6.2.6</b> Для победы в войне над конкретным наделом, если он не признал поражение, необходимо уничтожить все монументы и захватить все ',
                             l1: 'ключевые точки',
                             t2: ' “форт” под владением этого надела.',
                         },
@@ -2211,7 +2213,7 @@ export const RULES_I18N = {
                             '• When a raid is declared by a free fief, the maximum duration of the raid is no more than 4 hours.',
                         freeRestrictions: '<b>Restrictions:</b>',
                         p3_5_5_3_5:
-                            '• When a raid is declared on a free fief, the time from the declaration to the start of hostilities must be no less and no more than 10 minutes [a minimal margin of error is allowed].',
+                            '• When a raid is declared on a free fief, the time from the declaration to the start of hostilities must be no less and no more than 10 minutes [a minimal margin of error is allowed]. The exception is a manor: a raid on it is declared 20 minutes in advance in accordance with clause 6.1.2.',
                         p3_5_5_3_6:
                             '• A player of a free fief may be killed and their corpse looted on their own territory under any circumstances, including during theft and robbery.',
                         p3_5_5_3_7:
@@ -2497,6 +2499,8 @@ export const RULES_I18N = {
                         p6_1_28_2: '<b>•</b> Wicker and wooden fences; stone fences no higher than 1 block.',
                         p6_1_28_3:
                             '<b>•</b> Defensive walls, including mountain fortifications, — only with onager shots. Breaking them by hand or with tools is prohibited.',
+                        p6_1_28_4: '<b>•</b> Monuments.',
+                        p6_1_28_5: '<b>•</b> Chests, crates, vessels, barrels, baskets.',
                         p6_1_28_6: '<b>•</b> Barricades placed by the defenders and embankments of sand and gravel.',
                         p6_1_29: {
                             t0: '<b>6.1.29</b> Looting items that are elements of industry, for example: generators, accumulators, motors, windmills, anvils, etc., is prohibited if they are placed rather than stored inside vessels/chests/crates, etc. Such loot can only be obtained during a ',
@@ -2526,14 +2530,14 @@ export const RULES_I18N = {
                         p6_2_3_5:
                             '• The advantage of war is that after a victory, the loser must accept all the terms put forward by the winner, up to the complete demolition of all its buildings, etc. However, keep in mind that performing actions after the victory that were not included in the terms and demands is unacceptable.',
                         p6_2_3_6: {
-                            t0: "• The winner of the war is the one who has completely broken the enemy's ",
-                            l1: 'monument',
-                            t2: ' or has officially compelled the enemy to admit defeat. Once the enemy has accepted defeat, hostilities must be stopped immediately.',
+                            t0: "• The winner of the war is the one who has completely broken all of the enemy's ",
+                            l1: 'monuments',
+                            t2: ' and captured all of its "fort" key points in accordance with clause 6.2.6, or has officially compelled the enemy to admit defeat. Once the enemy has accepted defeat, hostilities must be stopped immediately.',
                         },
                         p6_2_4: '<b>6.2.4</b> Hostilities must take place within the following time windows: <b>on weekdays from 16:00 to 21:00 Moscow time, on weekends from 11:00 to 23:30 Moscow time</b>.',
                         p6_2_5: '<b>6.2.5</b> After the declaration, the presence of 1 resident of the fief is enough to conduct hostilities.',
                         p6_2_6: {
-                            t0: '<b>6.2.6</b> To win a war against a particular fief, it is necessary to destroy all of its monuments and capture all "fort" ',
+                            t0: '<b>6.2.6</b> To win a war against a particular fief that has not admitted defeat, it is necessary to destroy all of its monuments and capture all "fort" ',
                             l1: 'key points',
                             t2: ' owned by that fief.',
                         },
