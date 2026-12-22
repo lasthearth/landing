@@ -41,6 +41,8 @@ export const RULES_I18N = {
                         l1: 'типов, установленных правилами',
                         t2: ', которую покрывает глашатай [игровой предмет], выдаваемый наместником, либо администрацией.',
                     },
+                    wealth:
+                        '<b>Благосостояние надела</b> — совокупная стоимость всех ресурсов надела, подсчитываемая при помощи глашатая. От благосостояния рассчитывается налог.',
                     capital: {
                         t0: '<b>Столица Эксклава Гроссхольм</b> — центральный город для колонистов, управляемый наместником от имени ',
                         l1: 'Империи',
@@ -295,7 +297,7 @@ export const RULES_I18N = {
                         b12: {
                             t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
                             l1: 'столице',
-                            t2: ' по специальной грамоте. По согласованию допускается уплата налога сырьем.',
+                            t2: ' по специальной грамоте.',
                         },
                         b13: {
                             t0: '<b>•</b> Оборонительные постройки: ',
@@ -358,7 +360,7 @@ export const RULES_I18N = {
                         b14: {
                             t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
                             l1: 'столице',
-                            t2: ' по специальной грамоте. По согласованию допускается уплата налога сырьем.',
+                            t2: ' по специальной грамоте.',
                         },
                         b15: '<b>•</b> Не менее 1-го проведенного события на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         advantages: '<b>Преимущества:</b>',
@@ -430,7 +432,7 @@ export const RULES_I18N = {
                         b18: {
                             t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
                             l1: 'столице',
-                            t2: ' по специальной грамоте. По согласованию допускается уплата налога сырьем.',
+                            t2: ' по специальной грамоте.',
                         },
                         b19: '<b>•</b> Не менее 2-х проведенных событий на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         b20: '<b>•</b> Не менее 1-го проведенного события на территории своего надела с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
@@ -500,7 +502,7 @@ export const RULES_I18N = {
                         b20: {
                             t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
                             l1: 'столице',
-                            t2: ' по специальной грамоте. По согласованию допускается уплата налога сырьем.',
+                            t2: ' по специальной грамоте.',
                         },
                         b21: '<b>•</b> Не менее 2-х проведенных событий на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         b22: '<b>•</b> Не менее 2-х проведенных событий на территории своего надела с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
@@ -1338,6 +1340,8 @@ export const RULES_I18N = {
                         l1: 'types established by the rules',
                         t2: ', covered by a herald [in-game item] issued by the governor or by the administration.',
                     },
+                    wealth:
+                        '<b>Wealth of the fief</b> — the total value of all resources of the fief, calculated by means of the herald. The tax is calculated from the wealth.',
                     capital: {
                         t0: '<b>Grossholm, Capital of the Exclave</b> — the central city for colonists, governed by the governor on behalf of the ',
                         l1: 'Empire',
@@ -1592,7 +1596,7 @@ export const RULES_I18N = {
                         b12: {
                             t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
                             l1: 'capital',
-                            t2: ' under a special charter. By agreement, the tax may be paid in raw materials.',
+                            t2: ' under a special charter.',
                         },
                         b13: {
                             t0: '<b>•</b> Defensive structures: ',
@@ -1655,7 +1659,7 @@ export const RULES_I18N = {
                         b14: {
                             t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
                             l1: 'capital',
-                            t2: ' under a special charter. By agreement, the tax may be paid in raw materials.',
+                            t2: ' under a special charter.',
                         },
                         b15: "<b>•</b> At least 1 event held on the territory of the capital with at least 4 participants. [Does not count towards merits for raising one's estate]",
                         advantages: '<b>Advantages:</b>',
@@ -1727,7 +1731,7 @@ export const RULES_I18N = {
                         b18: {
                             t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
                             l1: 'capital',
-                            t2: ' under a special charter. By agreement, the tax may be paid in raw materials.',
+                            t2: ' under a special charter.',
                         },
                         b19: "<b>•</b> At least 2 events held on the territory of the capital with at least 4 participants each. [Does not count towards merits for raising one's estate]",
                         b20: "<b>•</b> At least 1 event held on the territory of one's own fief with at least 4 participants. [Does not count towards merits for raising one's estate]",
@@ -1797,7 +1801,7 @@ export const RULES_I18N = {
                         b20: {
                             t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
                             l1: 'capital',
-                            t2: ' under a special charter. By agreement, the tax may be paid in raw materials.',
+                            t2: ' under a special charter.',
                         },
                         b21: "<b>•</b> At least 2 events held on the territory of the capital with at least 4 participants each. [Does not count towards merits for raising one's estate]",
                         b22: "<b>•</b> At least 2 events held on the territory of one's own fief with at least 4 participants each. [Does not count towards merits for raising one's estate]",
