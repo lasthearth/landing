@@ -160,7 +160,7 @@ export const RULES_I18N = {
                         l1: 'п.3',
                         t2: ', ',
                         l3: 'п.6',
-                        t4: ', или по согласованию с владельцем надела.',
+                        t4: ', или по согласованию с владельцем надела. На ключевой точке контролирующий ее надел и игроки с его разрешения вправе добывать ресурсы, предусмотренные этой точкой, а также строить и изменять блоки в пределах п. 6.3.3, с учетом ограничения п. 6.3.8.',
                     },
                     p1_19: '<b>1.19</b> Запрещено использовать приваты типа Claim.',
                     p1_20: '<b>1.20</b> Запрещается массовое размещение блоков, высеченных блоков/вокселей, воды, лавы и/или иных жидкостей без цели, либо с целью затруднить игровой процесс другим игрокам и/или обойти правила сервера.',
@@ -734,6 +734,8 @@ export const RULES_I18N = {
                             '• Вор обязан предоставить администрации данные о заказчике и дате заключения контракта, в случае осуществления воровства по заказу от частного лица / надела.',
                         p3_1_4: '<b>3.1.4</b> Хранение и содержание контрактов.<br />Контракт должен содержать: цель для воровства [название надела/ник игрока] ник вора и заказчика, реальную дату подписания контракта. Контракт на воровство обязан храниться в доступном для нахождения месте на территории надела заказчика. В случае заключения контракта от имени надела [его главой, заместителем] – контракт должен храниться в главном здании надела-заказчика [башня, донжон, замок, форт, жилье правителя т.д.]. В случае заключения контракта от частного лица [конкретного игрока] – контракт должен храниться в основном жилом здании данного игрока. Запрещено прятать, закапывать, замуровывать, помещать в сундуки под землей / в стенах или иным образом делать контракт недоступным для нахождения. Администрация имеет право в любой момент запросить доступ к контракту. Контракт должен храниться минимум 30 реальных дней после подписания.',
                         p3_1_5: '<b>3.1.5</b> Воровство считается завершённым с момента, когда вор покинул территорию надела или ключевой точки цели, независимо от того, было ли что-либо похищено. Повторное проникновение на ту же территорию после этого момента является новым воровством и допускается только с соблюдением отката, установленного п. 3.1.3.',
+                        p3_1_6:
+                            '<b>3.1.6</b> Игрок, не состоящий в наделе, совершает воровство по правилам для свободного надела и обязан соблюдать все требования п. 3.1. Откат, установленный п. 3.1.3, действует на него лично и на каждого участника группы, а если участник группы состоит в наделе — и на весь его надел. Если воровство совершено по контракту, такой же откат на ту же цель накладывается и на надел заказчика, включая других нанятых им воров.',
                     },
                     kills: {
                         p3_2_1: {
@@ -1298,6 +1300,8 @@ export const RULES_I18N = {
                     p7_13: '<b>7.13</b> Предложения и спорные ситуации рассматриваются коллегией, состоящей не менее чем из 3-х администраторов. Принятое администрацией решение является неоспоримым.',
                     p7_14: '<b>7.14</b> Порядок выбора наказания для любого администратора в случае нарушения регламента: анализ ситуации административным составом; вынесение решения в виде предупреждения или отстранения от должности.',
                     p7_15: '<b>7.15</b> Наказание игроков строится следующим образом. За весь сезон может быть выдано 3 предупреждения, которые действуют до конца сезона. 1-е предупреждение влечет за собой устную беседу. 2-е предупреждение влечет за собой моментальный бан на 1 неделю. 3-е предупреждение влечет за собой моментальный бан до конца сезона. Администрация вправе выдать бан сразу, если нарушение будет сочтено критическим, либо снимать 1-е предупреждение если будет сочтено, что человек отбыл свое наказание.',
+                    p7_15_1:
+                        '<b>7.15.1</b> Имущество, полученное с нарушением правил, подлежит возврату пострадавшей стороне в полном объеме. Если вернуть его невозможно, а также если имущество было уничтожено или повреждено с нарушением правил, нарушитель обязан возместить его равноценными предметами или валютой сервера. Объем и срок возмещения определяет администрация по итогам рассмотрения тикета. Возмещение назначается независимо от наказания, в том числе при 1-м предупреждении. Уклонение от возмещения является отдельным нарушением.',
                     p7_16: '<b>7.16</b> Администрация несет ответственность за использование багоюзов или иных методов игры, которые могут быть сочтены к неправомерным, в том случае, если они являются уязвимостями правил, багами, читами и прочим.',
                     p7_17: '<b>7.17</b> Администратор и любой член команды обязан незамедлительно сообщить при нахождении уязвимости или бага.',
                     p7_18: '<b>7.18</b> Администратор и любой член команды не вправе использовать уязвимость в игровом процессе для получения хоть какой-либо выгоды.',
@@ -1461,7 +1465,7 @@ export const RULES_I18N = {
                         l1: 'section 3',
                         t2: ' and ',
                         l3: 'section 6',
-                        t4: ', or by agreement with the owner of the fief.',
+                        t4: ', or by agreement with the owner of the fief. On a key point, the fief controlling it and players with its permission may extract the resources provided by that point, as well as build and modify blocks within clause 6.3.3, subject to the restriction of clause 6.3.8.',
                     },
                     p1_19: '<b>1.19</b> Using Claim-type land protection is prohibited.',
                     p1_20: "<b>1.20</b> Mass placement of blocks, carved blocks/voxels, water, lava and/or other liquids without purpose, or for the purpose of hindering other players' gameplay and/or circumventing the server rules, is prohibited.",
@@ -2035,6 +2039,8 @@ export const RULES_I18N = {
                             '• If the theft is commissioned by a private person / fief, the thief must provide the administration with information about the client and the date the contract was concluded.',
                         p3_1_4: "<b>3.1.4</b> Storage and contents of contracts.<br />A contract must contain: the theft target [fief name/player nickname], the nicknames of the thief and the client, and the real date the contract was signed. A theft contract must be kept in a findable place on the territory of the client's fief. If the contract is concluded on behalf of a fief [by its head or deputy], it must be kept in the main building of the client fief [tower, donjon, castle, fort, ruler's residence, etc.]. If the contract is concluded by a private person [a specific player], it must be kept in that player's main residential building. It is prohibited to hide, bury, wall up, put in chests underground / in walls, or otherwise make the contract impossible to find. The administration has the right to request access to the contract at any time. The contract must be kept for at least 30 real days after signing.",
                         p3_1_5: '<b>3.1.5</b> A theft is considered completed the moment the thief leaves the territory of the target fief or key point, regardless of whether anything was stolen. Re-entering the same territory after that moment constitutes a new theft and is permitted only in compliance with the cooldown established in clause 3.1.3.',
+                        p3_1_6:
+                            '<b>3.1.6</b> A player who does not belong to a fief commits theft under the rules for a free fief and must comply with all requirements of clause 3.1. The cooldown established in clause 3.1.3 applies to them personally and to each member of the group, and if a member of the group belongs to a fief, to that entire fief as well. If the theft was committed under a contract, the same cooldown for the same target also applies to the fief of the client, including other thieves it hires.',
                     },
                     kills: {
                         p3_2_1: {
@@ -2594,6 +2600,8 @@ export const RULES_I18N = {
                     p7_13: '<b>7.13</b> Suggestions and disputed situations are reviewed by a panel of at least 3 administrators. The decision made by the administration is final.',
                     p7_14: '<b>7.14</b> The procedure for choosing a punishment for any administrator who violates the regulations: analysis of the situation by the administrative staff; a decision in the form of a warning or removal from office.',
                     p7_15: '<b>7.15</b> Player punishments are structured as follows. Up to 3 warnings may be issued over the whole season, and they remain in effect until the end of the season. The 1st warning results in a verbal conversation. The 2nd warning results in an immediate 1-week ban. The 3rd warning results in an immediate ban until the end of the season. The Administration is entitled to issue a ban immediately if the violation is deemed critical, or to remove the 1st warning if it is deemed that the person has served their punishment.',
+                    p7_15_1:
+                        '<b>7.15.1</b> Property obtained in violation of the rules must be returned to the injured party in full. If it cannot be returned, or if property was destroyed or damaged in violation of the rules, the violator must compensate for it with items of equal value or server currency. The amount and deadline of compensation are determined by the administration upon review of the ticket. Compensation is imposed regardless of the punishment, including with the 1st warning. Evading compensation is a separate violation.',
                     p7_16: '<b>7.16</b> The administration is responsible for the use of bug abuse or other playing methods that may be deemed unlawful, if they are rule loopholes, bugs, cheats and the like.',
                     p7_17: '<b>7.17</b> An administrator and any team member must report immediately upon finding a vulnerability or bug.',
                     p7_18: '<b>7.18</b> An administrator and any team member are not entitled to use a vulnerability in gameplay to gain any benefit whatsoever.',
