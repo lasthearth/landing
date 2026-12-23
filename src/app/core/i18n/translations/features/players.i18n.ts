@@ -5,14 +5,14 @@ export const PLAYERS_I18N = {
     ru: {
         players: {
             title: 'Игроки',
-            subtitle: 'Все, кто играет на Last Hearth. Ищите по нику и смотрите, кто был в игре недавно.',
-            search: 'Найти по нику',
-            searchLabel: 'Поиск по нику',
+            subtitle: 'Все, кто играет на Last Hearth. Ищите по имени персонажа и смотрите, кто был в игре недавно.',
+            search: 'Найти по имени персонажа',
+            searchLabel: 'Поиск по имени персонажа',
             sort: {
                 label: 'Сначала',
                 seen: 'недавно в игре',
                 hours: 'больше часов',
-                name: 'по нику',
+                name: 'по имени персонажа',
             },
             seen: {
                 label: 'Был в игре:',
@@ -36,7 +36,7 @@ export const PLAYERS_I18N = {
             pageOf: 'страница {{page}} из {{pages}}',
             reset: 'Сбросить фильтры',
             empty: 'Никого не нашли',
-            emptyHint: 'Проверьте ник или выберите другой период.',
+            emptyHint: 'Проверьте имя персонажа или выберите другой период.',
             noAbout: 'Пока ничего о себе не рассказал',
             noSettlement: 'Без надела',
             hours: '{{count}} ч в игре',
@@ -46,14 +46,14 @@ export const PLAYERS_I18N = {
     en: {
         players: {
             title: 'Players',
-            subtitle: 'Everyone who plays on Last Hearth. Search by nickname and see who was in the game recently.',
-            search: 'Find by nickname',
-            searchLabel: 'Search by nickname',
+            subtitle: 'Everyone who plays on Last Hearth. Search by character name and see who was in the game recently.',
+            search: 'Find by character name',
+            searchLabel: 'Search by character name',
             sort: {
                 label: 'Sort by',
                 seen: 'recently in game',
                 hours: 'most hours',
-                name: 'nickname',
+                name: 'character name',
             },
             seen: {
                 label: 'In game:',
@@ -77,7 +77,7 @@ export const PLAYERS_I18N = {
             pageOf: 'page {{page}} of {{pages}}',
             reset: 'Reset filters',
             empty: 'No one found',
-            emptyHint: 'Check the nickname or pick another period.',
+            emptyHint: 'Check the character name or pick another period.',
             noAbout: 'Hasn’t written anything yet',
             noSettlement: 'No settlement',
             hours: '{{count}} h in game',

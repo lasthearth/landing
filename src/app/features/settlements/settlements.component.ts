@@ -17,7 +17,7 @@ import {
     getSettlementDisplayName,
     isGuildSettlement,
 } from '@entities/settlement';
-import { IPlayer, UserService } from '@entities/user';
+import { displayPlayerName, IPlayer, UserService } from '@entities/user';
 import { SettlementTagStore } from '@entities/settlement-tag';
 import { MyJoinRequestsStore } from './join-request';
 import { SettlementCardComponent } from './settlement-card/settlement-card.component';
@@ -229,10 +229,8 @@ export class SettlementsComponent {
 
             return (
                 getSettlementDisplayName(item).toLowerCase().includes(query) ||
-                item.players.some(
-                    (player) =>
-                        player.user_game_name?.toLowerCase().includes(query) ||
-                        player.user_rp_name?.toLowerCase().includes(query)
+                item.players.some((player) =>
+                    displayPlayerName(player.user_rp_name, player.user_game_name).toLowerCase().includes(query)
                 )
             );
         });
