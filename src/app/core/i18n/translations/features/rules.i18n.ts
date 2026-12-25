@@ -41,6 +41,8 @@ export const RULES_I18N = {
                         l1: 'типов, установленных правилами',
                         t2: ', которую покрывает глашатай [игровой предмет], выдаваемый наместником, либо администрацией.',
                     },
+                    wealth:
+                        '<b>Благосостояние надела</b> — совокупная стоимость всех ресурсов надела, подсчитываемая при помощи глашатая. От благосостояния рассчитывается налог.',
                     capital: {
                         t0: '<b>Столица Эксклава Гроссхольм</b> — центральный город для колонистов, управляемый наместником от имени ',
                         l1: 'Империи',
@@ -154,11 +156,11 @@ export const RULES_I18N = {
                     },
                     p1_17: '<b>1.17</b> Надел может не исполнять требования относящиеся к столице, в том случае если он развязал войну с ней и победил в ней.',
                     p1_18: {
-                        t0: '<b>1.18</b> Запрещено разрушать, размещать, изменять любые блоки, сущности, объекты, в том числе ландшафт, на территории надела, за исключением случаев прямо предусмотренных настоящими правилами, таких как: ',
+                        t0: '<b>1.18</b> Запрещено разрушать, размещать, изменять любые блоки, сущности, объекты, в том числе ландшафт, на территории надела или ключевой точки [в том числе нейтральной], за исключением случаев прямо предусмотренных настоящими правилами, таких как: ',
                         l1: 'п.3',
                         t2: ', ',
                         l3: 'п.6',
-                        t4: ', или по согласованию с владельцем надела.',
+                        t4: ', или по согласованию с владельцем надела. На ключевой точке контролирующий ее надел и игроки с его разрешения вправе добывать ресурсы, предусмотренные этой точкой, а также строить и изменять блоки в пределах п. 6.3.3, с учетом ограничения п. 6.3.8.',
                     },
                     p1_19: '<b>1.19</b> Запрещено использовать приваты типа Claim.',
                     p1_20: '<b>1.20</b> Запрещается массовое размещение блоков, высеченных блоков/вокселей, воды, лавы и/или иных жидкостей без цели, либо с целью затруднить игровой процесс другим игрокам и/или обойти правила сервера.',
@@ -293,9 +295,9 @@ export const RULES_I18N = {
                         b10: '<b>•</b> Дороги между всеми постройками надела.',
                         b11: '<b>•</b> Ликвидный продуктовый рынок не менее чем на 1 прилавок в общем доступе на площади.',
                         b12: {
-                            t0: '<b>•</b> Ежегодный налог наместнику не превышающий 4-х ',
-                            l1: 'купчих вольности',
-                            t2: ' или альтернативный налог сырьем по согласованию.',
+                            t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
+                            l1: 'столице',
+                            t2: ' по специальной грамоте.',
                         },
                         b13: {
                             t0: '<b>•</b> Оборонительные постройки: ',
@@ -356,9 +358,9 @@ export const RULES_I18N = {
                         b12: '<b>•</b> Ликвидный ремесленный рынок [Товары производства] не менее чем на 1 прилавок в общем доступе на площади.',
                         b13: '<b>•</b> Церковь либо Таверна\\Корчма\\Постоялый двор либо Лазарет. Прилавок с едой внутри по доступным ценам.',
                         b14: {
-                            t0: '<b>•</b> Ежегодный налог наместнику не превышающий 5-ти ',
-                            l1: 'купчих вольности',
-                            t2: ' или альтернативный налог сырьем по согласованию.',
+                            t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
+                            l1: 'столице',
+                            t2: ' по специальной грамоте.',
                         },
                         b15: '<b>•</b> Не менее 1-го проведенного события на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         advantages: '<b>Преимущества:</b>',
@@ -428,9 +430,9 @@ export const RULES_I18N = {
                         b16: '<b>•</b> Обустроенное здание тюрьмы с интерьером.',
                         b17: '<b>•</b> Не менее 1-й обустроенной мастерской с интерьером по ее специализации.',
                         b18: {
-                            t0: '<b>•</b> Ежегодный налог наместнику не превышающий 6-ти ',
-                            l1: 'купчих вольности',
-                            t2: ' или альтернативный налог сырьем по согласованию.',
+                            t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
+                            l1: 'столице',
+                            t2: ' по специальной грамоте.',
                         },
                         b19: '<b>•</b> Не менее 2-х проведенных событий на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         b20: '<b>•</b> Не менее 1-го проведенного события на территории своего надела с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
@@ -498,9 +500,9 @@ export const RULES_I18N = {
                         b18: '<b>•</b> Не менее 2-х обустроенных мастерских с интерьером по их специализации.',
                         b19: '<b>•</b> Нести обязательную воинскую повинность столице.',
                         b20: {
-                            t0: '<b>•</b> Ежегодный налог наместнику не превышающий 6-ти ',
-                            l1: 'купчих вольности',
-                            t2: ' или альтернативный налог сырьем по согласованию.',
+                            t0: '<b>•</b> Ежегодный налог, размер которого устанавливает наместник: от 0,5% до 10% от благосостояния надела. Уплачивается в Стол податей в ',
+                            l1: 'столице',
+                            t2: ' по специальной грамоте.',
                         },
                         b21: '<b>•</b> Не менее 2-х проведенных событий на территории столицы с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
                         b22: '<b>•</b> Не менее 2-х проведенных событий на территории своего надела с участием минимум 4-х человек. [Заслуги для повышения сословия не засчитываются]',
@@ -732,6 +734,8 @@ export const RULES_I18N = {
                             '• Вор обязан предоставить администрации данные о заказчике и дате заключения контракта, в случае осуществления воровства по заказу от частного лица / надела.',
                         p3_1_4: '<b>3.1.4</b> Хранение и содержание контрактов.<br />Контракт должен содержать: цель для воровства [название надела/ник игрока] ник вора и заказчика, реальную дату подписания контракта. Контракт на воровство обязан храниться в доступном для нахождения месте на территории надела заказчика. В случае заключения контракта от имени надела [его главой, заместителем] – контракт должен храниться в главном здании надела-заказчика [башня, донжон, замок, форт, жилье правителя т.д.]. В случае заключения контракта от частного лица [конкретного игрока] – контракт должен храниться в основном жилом здании данного игрока. Запрещено прятать, закапывать, замуровывать, помещать в сундуки под землей / в стенах или иным образом делать контракт недоступным для нахождения. Администрация имеет право в любой момент запросить доступ к контракту. Контракт должен храниться минимум 30 реальных дней после подписания.',
                         p3_1_5: '<b>3.1.5</b> Воровство считается завершённым с момента, когда вор покинул территорию надела или ключевой точки цели, независимо от того, было ли что-либо похищено. Повторное проникновение на ту же территорию после этого момента является новым воровством и допускается только с соблюдением отката, установленного п. 3.1.3.',
+                        p3_1_6:
+                            '<b>3.1.6</b> Игрок, не состоящий в наделе, совершает воровство по правилам для свободного надела и обязан соблюдать все требования п. 3.1. Откат, установленный п. 3.1.3, действует на него лично и на каждого участника группы, а если участник группы состоит в наделе — и на весь его надел. Если воровство совершено по контракту, такой же откат на ту же цель накладывается и на надел заказчика, включая других нанятых им воров.',
                     },
                     kills: {
                         p3_2_1: {
@@ -910,7 +914,7 @@ export const RULES_I18N = {
                             '• При объявлении набега свободным наделом, максимальное время длительности набега не более 4-х часов.',
                         freeRestrictions: '<b>Лишения:</b>',
                         p3_5_5_3_5:
-                            '• При объявлении набега на свободный надел, минимальное время с момента объявления до начала боевых действий должно быть не менее и не более 10 минут [допускается минимальная погрешность].',
+                            '• При объявлении набега на свободный надел, минимальное время с момента объявления до начала боевых действий должно быть не менее и не более 10 минут [допускается минимальная погрешность]. Исключение — усадьба: набег на нее объявляется за 20 минут согласно п. 6.1.2.',
                         p3_5_5_3_6:
                             '• Игрока свободного надела имеют право убить и собрать его труп на его же территории при любых обстоятельствах, в том числе при воровстве и разбое.',
                         p3_5_5_3_7:
@@ -965,7 +969,7 @@ export const RULES_I18N = {
                     p4_3: '<b>4.3</b> Сюзерен обязан:',
                     p4_3_1: '• Обеспечивать защиту своим вассалам и представлять их в суде.',
                     p4_3_2: '• Не вести противоправных [воровских, разбойных, набежных и военных] действий против своего вассала.',
-                    p4_3_3: '• Уплачивать налог в столицу за себя и своих вассалов самостоятельно размером согласно типу надела.',
+                    p4_3_3: '• Самостоятельно уплачивать налог за себя и своих вассалов в Стол податей в столице по специальной грамоте, в размере, установленном наместником.',
                     p4_4: '<b>4.4</b> Вассал имеет право:',
                     p4_4_1: '• Освобождается от уплаты налогов в казну столицы, вместо этого он уплачивает налог своему сюзерену.',
                     p4_4_2: '• На своевременную и справедливую защиту от своего сюзерена.',
@@ -1067,7 +1071,7 @@ export const RULES_I18N = {
                     p5_3_19: '<b>•</b> Право запрашивать суд.',
                     townsmanDuties: '<b>На горожанина накладывается:</b>',
                     p5_3_20:
-                        '<b>•</b> При наличии надела - налог на землю установленный столицей и собираемый сборщиками налогов, назначенными наместником.',
+                        '<b>•</b> При наличии надела - налог, установленный наместником [от 0,5% до 10% от благосостояния надела] и уплачиваемый в Стол податей в столице по специальной грамоте.',
                     p5_3_21: '<b>•</b> Содержание своего столичного имущества.',
                     p5_3_22: '<b>•</b> Посильная помощь новоприбывшим [информационная].',
                     p5_3_23: '<b>•</b> Обязательная явка на столичный суд [если в игре].',
@@ -1103,7 +1107,7 @@ export const RULES_I18N = {
                     p5_4_20: '<b>•</b> Право быть судьей в столичном суде.',
                     p5_4_21: '<b>•</b> Право запрашивать суд.',
                     nobleDuties: '<b>На дворянина накладывается:</b>',
-                    p5_4_22: '<b>•</b> При наличии надела - налог на землю установленный столицей.',
+                    p5_4_22: '<b>•</b> При наличии надела - налог, установленный наместником [от 0,5% до 10% от благосостояния надела] и уплачиваемый в Стол податей в столице по специальной грамоте.',
                     p5_4_23: '<b>•</b> Содержание своего столичного рынка.',
                     p5_4_24: '<b>•</b> Обязательная явка на столичный суд [если в игре].',
                     p5_4_25: '<b>•</b> Соблюдать законы надела в котором прописан.',
@@ -1201,6 +1205,8 @@ export const RULES_I18N = {
                             '<b>•</b> Плетеного и деревянного забора; каменного забора не превышающего высоту 1 блока.',
                         p6_1_28_3:
                             '<b>•</b> Оборонительных стен, включая укрепления в горе, — только снарядами онагра. Ломать их вручную или инструментами запрещено.',
+                        p6_1_28_4: '<b>•</b> Монументов.',
+                        p6_1_28_5: '<b>•</b> Сундуков, ящиков, сосудов, бочек, корзинок.',
                         p6_1_28_6: '<b>•</b> Установленных защитниками баррикад и насыпей в виде песка и гравия.',
                         p6_1_29: {
                             t0: '<b>6.1.29</b> Запрещается грабить лут, который представляет из себя элементы промышленности, например: генераторы, аккумуляторы, моторы, ветряки, наковальни и прочее, если они поставлены, а не находятся внутри сосудов/сундуков/ящиков и т.п. Такой лут можно получить только во время ведения ',
@@ -1230,14 +1236,14 @@ export const RULES_I18N = {
                         p6_2_3_5:
                             '• Преимуществами войны является то, что после победы, проигравший обязан принять все те условия, что были выдвинуты победителем, вплоть до полного сноса всех его построек и т.п. Однако стоит помнить, что совершать действия после победы, которые не были включены в условия и требования - недопустимо.',
                         p6_2_3_6: {
-                            t0: '• Победителем в войне считается тот, кто полностью сломал ',
-                            l1: 'монумент',
-                            t2: ' противника, либо смог официально его принудить признать поражение. После принятия противником поражения военные действия должны быть незамедлительно прекращены.',
+                            t0: '• Победителем в войне считается тот, кто полностью сломал все ',
+                            l1: 'монументы',
+                            t2: ' противника и захватил все его ключевые точки “форт” согласно п. 6.2.6, либо смог официально его принудить признать поражение. После принятия противником поражения военные действия должны быть незамедлительно прекращены.',
                         },
                         p6_2_4: '<b>6.2.4</b> Ведение военных действий обязано происходить в следующие временные промежутки: <b>по будням с 16:00 МСК до 21:00 МСК, по выходным с 11:00 МСК по 23:30 МСК</b>.',
                         p6_2_5: '<b>6.2.5</b> Для ведения военных действий после объявления достаточно наличие 1-го жителя надела.',
                         p6_2_6: {
-                            t0: '<b>6.2.6</b> Для победы в войне над конкретным наделом, необходимо уничтожить все монументы и захватить все ',
+                            t0: '<b>6.2.6</b> Для победы в войне над конкретным наделом, если он не признал поражение, необходимо уничтожить все монументы и захватить все ',
                             l1: 'ключевые точки',
                             t2: ' “форт” под владением этого надела.',
                         },
@@ -1294,6 +1300,8 @@ export const RULES_I18N = {
                     p7_13: '<b>7.13</b> Предложения и спорные ситуации рассматриваются коллегией, состоящей не менее чем из 3-х администраторов. Принятое администрацией решение является неоспоримым.',
                     p7_14: '<b>7.14</b> Порядок выбора наказания для любого администратора в случае нарушения регламента: анализ ситуации административным составом; вынесение решения в виде предупреждения или отстранения от должности.',
                     p7_15: '<b>7.15</b> Наказание игроков строится следующим образом. За весь сезон может быть выдано 3 предупреждения, которые действуют до конца сезона. 1-е предупреждение влечет за собой устную беседу. 2-е предупреждение влечет за собой моментальный бан на 1 неделю. 3-е предупреждение влечет за собой моментальный бан до конца сезона. Администрация вправе выдать бан сразу, если нарушение будет сочтено критическим, либо снимать 1-е предупреждение если будет сочтено, что человек отбыл свое наказание.',
+                    p7_15_1:
+                        '<b>7.15.1</b> Имущество, полученное с нарушением правил, подлежит возврату пострадавшей стороне в полном объеме. Если вернуть его невозможно, а также если имущество было уничтожено или повреждено с нарушением правил, нарушитель обязан возместить его равноценными предметами или валютой сервера. Объем и срок возмещения определяет администрация по итогам рассмотрения тикета. Возмещение назначается независимо от наказания, в том числе при 1-м предупреждении. Уклонение от возмещения является отдельным нарушением.',
                     p7_16: '<b>7.16</b> Администрация несет ответственность за использование багоюзов или иных методов игры, которые могут быть сочтены к неправомерным, в том случае, если они являются уязвимостями правил, багами, читами и прочим.',
                     p7_17: '<b>7.17</b> Администратор и любой член команды обязан незамедлительно сообщить при нахождении уязвимости или бага.',
                     p7_18: '<b>7.18</b> Администратор и любой член команды не вправе использовать уязвимость в игровом процессе для получения хоть какой-либо выгоды.',
@@ -1338,6 +1346,8 @@ export const RULES_I18N = {
                         l1: 'types established by the rules',
                         t2: ', covered by a herald [in-game item] issued by the governor or by the administration.',
                     },
+                    wealth:
+                        '<b>Wealth of the fief</b> — the total value of all resources of the fief, calculated by means of the herald. The tax is calculated from the wealth.',
                     capital: {
                         t0: '<b>Grossholm, Capital of the Exclave</b> — the central city for colonists, governed by the governor on behalf of the ',
                         l1: 'Empire',
@@ -1451,11 +1461,11 @@ export const RULES_I18N = {
                     },
                     p1_17: '<b>1.17</b> A fief may disregard the requirements relating to the capital if it started a war against it and won that war.',
                     p1_18: {
-                        t0: '<b>1.18</b> It is prohibited to destroy, place or modify any blocks, entities or objects, including the landscape, on the territory of a fief, except in cases expressly provided for by these rules, such as ',
+                        t0: '<b>1.18</b> It is prohibited to destroy, place or modify any blocks, entities or objects, including the landscape, on the territory of a fief or a key point [including a neutral one], except in cases expressly provided for by these rules, such as ',
                         l1: 'section 3',
                         t2: ' and ',
                         l3: 'section 6',
-                        t4: ', or by agreement with the owner of the fief.',
+                        t4: ', or by agreement with the owner of the fief. On a key point, the fief controlling it and players with its permission may extract the resources provided by that point, as well as build and modify blocks within clause 6.3.3, subject to the restriction of clause 6.3.8.',
                     },
                     p1_19: '<b>1.19</b> Using Claim-type land protection is prohibited.',
                     p1_20: "<b>1.20</b> Mass placement of blocks, carved blocks/voxels, water, lava and/or other liquids without purpose, or for the purpose of hindering other players' gameplay and/or circumventing the server rules, is prohibited.",
@@ -1590,9 +1600,9 @@ export const RULES_I18N = {
                         b10: '<b>•</b> Roads between all buildings of the fief.',
                         b11: '<b>•</b> A liquid food market of at least 1 stall, publicly accessible on the square.',
                         b12: {
-                            t0: '<b>•</b> An annual tax to the governor not exceeding 4 ',
-                            l1: 'Deeds of Freedom',
-                            t2: ', or an alternative tax in raw materials by agreement.',
+                            t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
+                            l1: 'capital',
+                            t2: ' under a special charter.',
                         },
                         b13: {
                             t0: '<b>•</b> Defensive structures: ',
@@ -1653,9 +1663,9 @@ export const RULES_I18N = {
                         b12: '<b>•</b> A liquid crafts market [manufactured goods] of at least 1 stall, publicly accessible on the square.',
                         b13: '<b>•</b> A Church, or a Tavern\\Inn\\Coaching inn, or an Infirmary. A food stall inside at affordable prices.',
                         b14: {
-                            t0: '<b>•</b> An annual tax to the governor not exceeding 5 ',
-                            l1: 'Deeds of Freedom',
-                            t2: ', or an alternative tax in raw materials by agreement.',
+                            t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
+                            l1: 'capital',
+                            t2: ' under a special charter.',
                         },
                         b15: "<b>•</b> At least 1 event held on the territory of the capital with at least 4 participants. [Does not count towards merits for raising one's estate]",
                         advantages: '<b>Advantages:</b>',
@@ -1725,9 +1735,9 @@ export const RULES_I18N = {
                         b16: '<b>•</b> A furnished prison building with an interior.',
                         b17: '<b>•</b> At least 1 furnished workshop with an interior matching its specialization.',
                         b18: {
-                            t0: '<b>•</b> An annual tax to the governor not exceeding 6 ',
-                            l1: 'Deeds of Freedom',
-                            t2: ', or an alternative tax in raw materials by agreement.',
+                            t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
+                            l1: 'capital',
+                            t2: ' under a special charter.',
                         },
                         b19: "<b>•</b> At least 2 events held on the territory of the capital with at least 4 participants each. [Does not count towards merits for raising one's estate]",
                         b20: "<b>•</b> At least 1 event held on the territory of one's own fief with at least 4 participants. [Does not count towards merits for raising one's estate]",
@@ -1795,9 +1805,9 @@ export const RULES_I18N = {
                         b18: '<b>•</b> At least 2 furnished workshops with interiors matching their specialization.',
                         b19: '<b>•</b> Bear mandatory military service to the capital.',
                         b20: {
-                            t0: '<b>•</b> An annual tax to the governor not exceeding 6 ',
-                            l1: 'Deeds of Freedom',
-                            t2: ', or an alternative tax in raw materials by agreement.',
+                            t0: '<b>•</b> An annual tax set by the governor at 0.5% to 10% of the wealth of the fief. It is paid into the Tribute Table in the ',
+                            l1: 'capital',
+                            t2: ' under a special charter.',
                         },
                         b21: "<b>•</b> At least 2 events held on the territory of the capital with at least 4 participants each. [Does not count towards merits for raising one's estate]",
                         b22: "<b>•</b> At least 2 events held on the territory of one's own fief with at least 4 participants each. [Does not count towards merits for raising one's estate]",
@@ -2029,6 +2039,8 @@ export const RULES_I18N = {
                             '• If the theft is commissioned by a private person / fief, the thief must provide the administration with information about the client and the date the contract was concluded.',
                         p3_1_4: "<b>3.1.4</b> Storage and contents of contracts.<br />A contract must contain: the theft target [fief name/player nickname], the nicknames of the thief and the client, and the real date the contract was signed. A theft contract must be kept in a findable place on the territory of the client's fief. If the contract is concluded on behalf of a fief [by its head or deputy], it must be kept in the main building of the client fief [tower, donjon, castle, fort, ruler's residence, etc.]. If the contract is concluded by a private person [a specific player], it must be kept in that player's main residential building. It is prohibited to hide, bury, wall up, put in chests underground / in walls, or otherwise make the contract impossible to find. The administration has the right to request access to the contract at any time. The contract must be kept for at least 30 real days after signing.",
                         p3_1_5: '<b>3.1.5</b> A theft is considered completed the moment the thief leaves the territory of the target fief or key point, regardless of whether anything was stolen. Re-entering the same territory after that moment constitutes a new theft and is permitted only in compliance with the cooldown established in clause 3.1.3.',
+                        p3_1_6:
+                            '<b>3.1.6</b> A player who does not belong to a fief commits theft under the rules for a free fief and must comply with all requirements of clause 3.1. The cooldown established in clause 3.1.3 applies to them personally and to each member of the group, and if a member of the group belongs to a fief, to that entire fief as well. If the theft was committed under a contract, the same cooldown for the same target also applies to the fief of the client, including other thieves it hires.',
                     },
                     kills: {
                         p3_2_1: {
@@ -2207,7 +2219,7 @@ export const RULES_I18N = {
                             '• When a raid is declared by a free fief, the maximum duration of the raid is no more than 4 hours.',
                         freeRestrictions: '<b>Restrictions:</b>',
                         p3_5_5_3_5:
-                            '• When a raid is declared on a free fief, the time from the declaration to the start of hostilities must be no less and no more than 10 minutes [a minimal margin of error is allowed].',
+                            '• When a raid is declared on a free fief, the time from the declaration to the start of hostilities must be no less and no more than 10 minutes [a minimal margin of error is allowed]. The exception is a manor: a raid on it is declared 20 minutes in advance in accordance with clause 6.1.2.',
                         p3_5_5_3_6:
                             '• A player of a free fief may be killed and their corpse looted on their own territory under any circumstances, including during theft and robbery.',
                         p3_5_5_3_7:
@@ -2262,7 +2274,7 @@ export const RULES_I18N = {
                     p4_3: '<b>4.3</b> The suzerain must:',
                     p4_3_1: '• Protect its vassals and represent them in court.',
                     p4_3_2: '• Not conduct unlawful [theft, robbery, raid and military] actions against its vassal.',
-                    p4_3_3: '• Pay the tax to the capital for itself and its vassals on its own, in the amount according to the type of fief.',
+                    p4_3_3: '• Pay the tax for itself and its vassals on its own into the Tribute Table in the capital under a special charter, in the amount set by the governor.',
                     p4_4: '<b>4.4</b> A vassal has the right to:',
                     p4_4_1: '• Be exempt from paying taxes to the capital treasury; instead, it pays the tax to its suzerain.',
                     p4_4_2: '• Timely and fair protection from its suzerain.',
@@ -2363,7 +2375,7 @@ export const RULES_I18N = {
                     p5_3_19: '<b>•</b> The right to request a trial.',
                     townsmanDuties: '<b>Imposed on a townsman:</b>',
                     p5_3_20:
-                        '<b>•</b> If one has a settlement — a land tax set by the capital and collected by tax collectors appointed by the governor.',
+                        '<b>•</b> If one has a fief — a tax set by the governor [0.5% to 10% of the wealth of the fief] and paid into the Tribute Table in the capital under a special charter.',
                     p5_3_21: "<b>•</b> Maintaining one's property in the capital.",
                     p5_3_22: '<b>•</b> Helping newcomers as far as possible [with information].',
                     p5_3_23: '<b>•</b> Mandatory attendance at the capital court [if in the game].',
@@ -2399,7 +2411,7 @@ export const RULES_I18N = {
                     p5_4_20: '<b>•</b> The right to be a judge in the capital court.',
                     p5_4_21: '<b>•</b> The right to request a trial.',
                     nobleDuties: '<b>Imposed on a noble:</b>',
-                    p5_4_22: '<b>•</b> If one has a settlement — a land tax set by the capital.',
+                    p5_4_22: '<b>•</b> If one has a fief — a tax set by the governor [0.5% to 10% of the wealth of the fief] and paid into the Tribute Table in the capital under a special charter.',
                     p5_4_23: "<b>•</b> Maintaining one's market in the capital.",
                     p5_4_24: '<b>•</b> Mandatory attendance at the capital court [if in the game].',
                     p5_4_25: '<b>•</b> Obey the laws of the fief in which one is registered.',
@@ -2493,6 +2505,8 @@ export const RULES_I18N = {
                         p6_1_28_2: '<b>•</b> Wicker and wooden fences; stone fences no higher than 1 block.',
                         p6_1_28_3:
                             '<b>•</b> Defensive walls, including mountain fortifications, — only with onager shots. Breaking them by hand or with tools is prohibited.',
+                        p6_1_28_4: '<b>•</b> Monuments.',
+                        p6_1_28_5: '<b>•</b> Chests, crates, vessels, barrels, baskets.',
                         p6_1_28_6: '<b>•</b> Barricades placed by the defenders and embankments of sand and gravel.',
                         p6_1_29: {
                             t0: '<b>6.1.29</b> Looting items that are elements of industry, for example: generators, accumulators, motors, windmills, anvils, etc., is prohibited if they are placed rather than stored inside vessels/chests/crates, etc. Such loot can only be obtained during a ',
@@ -2522,14 +2536,14 @@ export const RULES_I18N = {
                         p6_2_3_5:
                             '• The advantage of war is that after a victory, the loser must accept all the terms put forward by the winner, up to the complete demolition of all its buildings, etc. However, keep in mind that performing actions after the victory that were not included in the terms and demands is unacceptable.',
                         p6_2_3_6: {
-                            t0: "• The winner of the war is the one who has completely broken the enemy's ",
-                            l1: 'monument',
-                            t2: ' or has officially compelled the enemy to admit defeat. Once the enemy has accepted defeat, hostilities must be stopped immediately.',
+                            t0: "• The winner of the war is the one who has completely broken all of the enemy's ",
+                            l1: 'monuments',
+                            t2: ' and captured all of its "fort" key points in accordance with clause 6.2.6, or has officially compelled the enemy to admit defeat. Once the enemy has accepted defeat, hostilities must be stopped immediately.',
                         },
                         p6_2_4: '<b>6.2.4</b> Hostilities must take place within the following time windows: <b>on weekdays from 16:00 to 21:00 Moscow time, on weekends from 11:00 to 23:30 Moscow time</b>.',
                         p6_2_5: '<b>6.2.5</b> After the declaration, the presence of 1 resident of the fief is enough to conduct hostilities.',
                         p6_2_6: {
-                            t0: '<b>6.2.6</b> To win a war against a particular fief, it is necessary to destroy all of its monuments and capture all "fort" ',
+                            t0: '<b>6.2.6</b> To win a war against a particular fief that has not admitted defeat, it is necessary to destroy all of its monuments and capture all "fort" ',
                             l1: 'key points',
                             t2: ' owned by that fief.',
                         },
@@ -2586,6 +2600,8 @@ export const RULES_I18N = {
                     p7_13: '<b>7.13</b> Suggestions and disputed situations are reviewed by a panel of at least 3 administrators. The decision made by the administration is final.',
                     p7_14: '<b>7.14</b> The procedure for choosing a punishment for any administrator who violates the regulations: analysis of the situation by the administrative staff; a decision in the form of a warning or removal from office.',
                     p7_15: '<b>7.15</b> Player punishments are structured as follows. Up to 3 warnings may be issued over the whole season, and they remain in effect until the end of the season. The 1st warning results in a verbal conversation. The 2nd warning results in an immediate 1-week ban. The 3rd warning results in an immediate ban until the end of the season. The Administration is entitled to issue a ban immediately if the violation is deemed critical, or to remove the 1st warning if it is deemed that the person has served their punishment.',
+                    p7_15_1:
+                        '<b>7.15.1</b> Property obtained in violation of the rules must be returned to the injured party in full. If it cannot be returned, or if property was destroyed or damaged in violation of the rules, the violator must compensate for it with items of equal value or server currency. The amount and deadline of compensation are determined by the administration upon review of the ticket. Compensation is imposed regardless of the punishment, including with the 1st warning. Evading compensation is a separate violation.',
                     p7_16: '<b>7.16</b> The administration is responsible for the use of bug abuse or other playing methods that may be deemed unlawful, if they are rule loopholes, bugs, cheats and the like.',
                     p7_17: '<b>7.17</b> An administrator and any team member must report immediately upon finding a vulnerability or bug.',
                     p7_18: '<b>7.18</b> An administrator and any team member are not entitled to use a vulnerability in gameplay to gain any benefit whatsoever.',

@@ -38,7 +38,7 @@ export const ABOUT_I18N = {
                 },
                 diplomacy: {
                     title: 'Дипломатия и войны',
-                    text: 'Каждый лен выбирает политический курс. Миролюбивый не нападает и может откупиться от набега, нейтральный воюет только на стороне союзников, свободный сам объявляет набеги, ворует и устраивает разбой. Набег объявляют заранее в Discord, атакующие ставят лагерь с монументом и ломают стены только в местах пролома. Война начинается с требований и заканчивается, когда разрушен монумент противника, — проигравший выполняет условия победителя.',
+                    text: 'Каждый лен выбирает политический курс. Миролюбивый не нападает и может откупиться от набега, нейтральный воюет только на стороне союзников, свободный сам объявляет набеги, ворует и устраивает разбой. Набег объявляют заранее в Discord, атакующие ставят лагерь с монументом и ломают стены только в местах пролома. Война начинается с требований и заканчивается, когда разрушены все монументы противника и захвачены его форты либо он признал поражение, — проигравший выполняет условия победителя.',
                 },
                 economy: {
                     title: 'Экономика и магазин',
@@ -88,7 +88,7 @@ export const ABOUT_I18N = {
                 },
                 diplomacy: {
                     title: 'Diplomacy and wars',
-                    text: 'Every fief picks a political course. A peaceful fief never attacks and can buy off a raid, a neutral one fights only on its allies’ side, a free one declares raids, steals and robs. Raids are announced in advance on Discord; attackers set up a camp with a monument and break walls only at breach points. A war starts with demands and ends when the enemy monument is destroyed — the loser then meets the winner’s terms.',
+                    text: 'Every fief picks a political course. A peaceful fief never attacks and can buy off a raid, a neutral one fights only on its allies’ side, a free one declares raids, steals and robs. Raids are announced in advance on Discord; attackers set up a camp with a monument and break walls only at breach points. A war starts with demands and ends when all enemy monuments are destroyed and its forts captured, or the enemy admits defeat — the loser then meets the winner’s terms.',
                 },
                 economy: {
                     title: 'Economy and shop',
